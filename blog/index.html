@@ -1,0 +1,14 @@
+---
+layout: blog
+title: Blog
+---
+<h1 data-en="Blog" data-zh="博客" data-ja="ブログ">Blog</h1>
+{% if site.posts.size > 0 %}
+<ul class="date-list">
+  {% for post in site.posts %}
+  <li><div class="experience-entry"><span class="experience-date">{{ post.date | date: "%Y-%m-%d" }}</span><div class="experience-body"><a href="{{ post.url }}">{{ post.title }}</a></div></div></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p data-en="No posts yet." data-zh="还没有文章。" data-ja="まだ記事はありません。">No posts yet.</p>
+{% endif %}

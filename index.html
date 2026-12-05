@@ -17,35 +17,7 @@
   <link rel="icon" type="image/jpeg" href="./static/picture/icon.jpg">
 
   <link rel="stylesheet" href="static/css/academicons.css" />
-  <script>
-    (function() {
-      // Light obfuscation only: deters casual scraping, not real secrecy.
-      var key = 23;
-      var encodedId = [80, 58, 32, 46, 83, 39, 32, 65, 47, 36, 77, 34];
-      var measurementId = encodedId.map(function(code) {
-        return String.fromCharCode(code ^ key);
-      }).join('');
-      if (!measurementId || measurementId.indexOf('G-') !== 0) return;
-
-      window.trackAnalyticsEvent = function() {};
-
-      var script = document.createElement('script');
-      script.async = true;
-      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
-      document.head.appendChild(script);
-
-      window.dataLayer = window.dataLayer || [];
-      var gtag = function() {
-        window.dataLayer.push(arguments);
-      };
-      gtag('js', new Date());
-      gtag('config', measurementId, { anonymize_ip: true });
-
-      window.trackAnalyticsEvent = function(eventName, params) {
-        gtag('event', eventName, params || {});
-      };
-    })();
-  </script>
+  <script src="static/js/analytics.js"></script>
 </head>
 
 <body>
@@ -71,11 +43,7 @@
               <div class="masthead__menu-home-item"><a href="#about-me" data-target="about-me" data-en="Shuyang Zhu's Profile" data-zh="朱舒阳" data-ja="朱舒阳のプロフィール">Shuyang Zhu's Profile</a></div>
             </li>
             <li class="masthead__menu-item"><a href="#about-me" data-target="about-me" data-en="Profile" data-zh="个人简介" data-ja="プロフィール">Profile</a></li>
-            <li class="masthead__menu-item"><a href="#-publications" data-target="-publications" data-en="Publications" data-zh="论文发表" data-ja="発表">Publications</a></li>
-            <li class="masthead__menu-item"><a href="#-projects" data-target="-projects" data-en="Projects" data-zh="项目经历" data-ja="プロジェクト">Projects</a></li>
-            <li class="masthead__menu-item"><a href="#-experience" data-target="-experience" data-en="Work Experience" data-zh="工作经历" data-ja="職歴">Work Experience</a></li>
-            <li class="masthead__menu-item"><a href="#-education" data-target="-education" data-en="Education" data-zh="教育经历" data-ja="学歴">Education</a></li>
-            <li class="masthead__menu-item"><a href="#-research" data-target="-research" data-en="Awards" data-zh="荣誉奖项" data-ja="受賞歴">Awards</a></li>
+            <li class="masthead__menu-item"><a href="/blog/" data-en="Blog" data-zh="博客" data-ja="ブログ">Blog</a></li>
           </ul>
           <ul class="hidden-links hidden"></ul>
         </nav>
@@ -122,6 +90,14 @@
       <meta itemprop="headline" content="">
       <div class="page__inner-wrap">
         <section class="page__content" itemprop="text">
+
+          <nav class="section-nav">
+            <a href="#-publications" data-target="-publications" data-en="Publications" data-zh="论文发表" data-ja="発表">Publications</a>
+            <a href="#-projects" data-target="-projects" data-en="Projects" data-zh="项目经历" data-ja="プロジェクト">Projects</a>
+            <a href="#-experience" data-target="-experience" data-en="Work Experience" data-zh="工作经历" data-ja="職歴">Work Experience</a>
+            <a href="#-education" data-target="-education" data-en="Education" data-zh="教育经历" data-ja="学歴">Education</a>
+            <a href="#-research" data-target="-research" data-en="Awards" data-zh="荣誉奖项" data-ja="受賞歴">Awards</a>
+          </nav>
 
           <!-- ══════════════════════════════════════════════
                ENGLISH CONTENT
@@ -667,7 +643,7 @@
       document.querySelectorAll('[data-en]').forEach(function(el) {
         el.textContent = el.dataset[lang];
       });
-      document.querySelectorAll('#site-nav a[data-target]').forEach(function(a) {
+      document.querySelectorAll('a[data-target]').forEach(function(a) {
         a.setAttribute('href', '#' + a.dataset.target + (lang === 'en' ? '' : '-' + lang));
       });
       ['en', 'zh', 'ja'].forEach(function(l) {

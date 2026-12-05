@@ -294,3 +294,51 @@
 .date-placeholder {
   visibility: hidden;
 }
+
+/* ── Profile page: in-page jump links (the masthead holds only Profile / Blog) ── */
+.page__content .section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.2em;
+  font-family: "Trebuchet MS", Helvetica, sans-serif;
+  font-size: 0.9em;
+}
+
+.page__content .section-nav a {
+  color: #494e52;
+  text-decoration: none;
+}
+
+.page__content .section-nav a:hover {
+  color: #224b8d;
+  text-decoration: underline;
+}
+
+/* ── Blog pages have no sidebar: one centred reading column ── */
+.page.page--blog {
+  float: none;
+  width: 100%;
+  max-width: 46em;
+  margin: 0 auto;
+  padding-left: 0;
+}
+
+/* Theme paints every .highlighter-rouge navy-on-white at 0.6875em, and a code block nests that shrink three times (~5px text) */
+.page--blog .highlighter-rouge {
+  background-color: #fafafa;
+  color: inherit;
+  font-size: 1em;
+}
+
+.page--blog div.highlighter-rouge {
+  font-size: 0.85em;
+}
+
+.page--blog div.highlighter-rouge .highlight {
+  font-size: 1em;
+}
+
+/* Theme's corner icon asks for a "fontawesome" font this site doesn't load, so it shows a missing-glyph box */
+.page--blog div.highlighter-rouge::before {
+  content: none;
+}

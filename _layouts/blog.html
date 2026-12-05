@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }} - Shuyang Zhu (朱舒阳)</title>
+  <meta property="og:site_name" content="Shuyang Zhu (朱舒阳)">
+  <meta property="og:title" content="{{ page.title }}">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <link rel="stylesheet" href="/static/css/custom.css">
+  <link rel="icon" type="image/jpeg" href="/static/picture/icon.jpg">
+  <script src="/static/js/analytics.js"></script>
+</head>
+
+<body>
+  <!-- Keep in step with the nav in index.html -->
+  <div class="masthead">
+    <div class="masthead__inner-wrap">
+      <div class="masthead__menu">
+        <nav id="site-nav" class="greedy-nav">
+          <button><div class="navicon"></div></button>
+          <ul class="visible-links">
+            <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item">
+              <div class="masthead__menu-home-item"><a href="/" data-en="Shuyang Zhu's Profile" data-zh="朱舒阳" data-ja="朱舒阳のプロフィール">Shuyang Zhu's Profile</a></div>
+            </li>
+            <li class="masthead__menu-item"><a href="/" data-en="Profile" data-zh="个人简介" data-ja="プロフィール">Profile</a></li>
+            <li class="masthead__menu-item"><a href="/blog/" data-en="Blog" data-zh="博客" data-ja="ブログ">Blog</a></li>
+          </ul>
+          <ul class="hidden-links hidden"></ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div id="main" role="main">
+    <article class="page page--blog">
+      <div class="page__inner-wrap">
+        <section class="page__content">
+          {% if page.date %}
+          <h1>{{ page.title }}</h1>
+          <p class="experience-detail">{{ page.date | date: "%Y-%m-%d" }}</p>
+          {% endif %}
+          {{ content }}
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <script src="/static/js/main.min.js"></script>
+  <script>
+    // Posts have one language; only the UI labels follow the language picked on the profile page.
+    (function() {
+      var lang = 'en';
+      try { lang = localStorage.getItem('lang') || 'en'; } catch (e) {}
+      document.querySelectorAll('[data-en]').forEach(function(el) {
+        el.textContent = el.dataset[lang] || el.dataset.en;
+      });
+    })();
+  </script>
+</body>
+
+</html>
