@@ -32,7 +32,7 @@
     {%- assign label = "panel_" | append: name %}
     <figure>
       <div class="board__panel"><img src="/static/mesh/{{ name }}.webp" alt="" width="540" height="540" loading="lazy"><canvas data-draw="{{ name }}"></canvas></div>
-      <figcaption>{% include t.html v=t[label] %}</figcaption>
+      <figcaption>{% assign caption = t[label] %}{% include t.html v=caption %}</figcaption>
     </figure>
     {%- endfor %}
   </div>
