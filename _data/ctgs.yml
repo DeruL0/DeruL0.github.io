@@ -11,9 +11,9 @@ bulk: "331,254"
 psnr: "27.6"
 size: 4.2 MB
 source:
-  en: "A simulated scan of the Stanford Bunny with random pores (256 views, 1024 × 1024 detector), made for this page. The reconstructed volume was downsampled 2 × 2 × 2 before training. For the results in the paper, see <a href=\"/publications/#ctgs\">Publications</a>."
-  zh: "数据是为本页制作的模拟扫描：Stanford Bunny 加入随机孔隙，1024 × 1024 探测器，256 个角度。重建出的体数据先做 2 × 2 × 2 降采样，再用于训练。论文中的实验结果见<a href=\"/publications/#ctgs\">论文页</a>。"
-  ja: "このページのために作成したシミュレーションスキャンです。Stanford Bunny にランダムな空隙を加え、1024 × 1024 の検出器で 256 方向から撮影しました。再構成したボリュームは 2 × 2 × 2 にダウンサンプリングしてから学習しています。論文の実験結果は<a href=\"/publications/#ctgs\">論文ページ</a>をご覧ください。"
+  en: "Data: <a href=\"https://graphics.stanford.edu/data/3Dscanrep/\">Stanford Bunny</a>"
+  zh: "数据：<a href=\"https://graphics.stanford.edu/data/3Dscanrep/\">Stanford Bunny</a>"
+  ja: "データ：<a href=\"https://graphics.stanford.edu/data/3Dscanrep/\">Stanford Bunny</a>"
 text:
   start: { en: Open in 3D, zh: 打开三维视图, ja: 3D で開く }
   show: { en: Gaussians shown, zh: 显示的高斯, ja: 表示するガウス }
@@ -22,9 +22,9 @@ text:
   surface: { en: Surface Gaussians, zh: Surface 高斯, ja: Surface ガウス }
   bulk: { en: Bulk Gaussians, zh: Bulk 高斯, ja: Bulk ガウス }
   psnr: { en: Volume PSNR, zh: 体积 PSNR, ja: ボリューム PSNR }
-  size: { en: Gaussian file on this page, zh: 本页的高斯文件, ja: このページのガウスファイル }
+  size: { en: File size, zh: 文件大小, ja: ファイルサイズ }
   panel_scan: { en: Original CT on the cut, zh: 切面上的原始 CT, ja: 切断面の元の CT }
   panel_recon: { en: Density from the Bulk Gaussians, zh: 由 Bulk 高斯算出的密度, ja: Bulk ガウスから求めた密度 }
   panel_diff: { en: Difference (5×), zh: 两者的差异（放大 5 倍）, ja: 両者の差（5 倍に強調） }
-  hint: { en: "Move the slider to cut deeper and drag the model to rotate it. The slices below follow the cut and are computed live in your browser.", zh: 拉动滑块改变剖切深度，拖动模型可以旋转。下方切面随之变化，由浏览器实时计算。, ja: スライダーで切断の深さを変え、ドラッグでモデルを回転できます。下の断面は切断位置に合わせてブラウザがリアルタイムに計算します。 }
+  hint: { en: Drag the model to rotate it. The slider sets how deep the cut goes., zh: 拖动模型可以旋转，滑块控制剖切深度。, ja: モデルはドラッグで回転でき、スライダーで切断の深さを変えられます。 }
   stage: { en: "3D Gaussian scene; arrow keys rotate it", zh: 三维高斯场景，可用方向键旋转, ja: 3D ガウスシーン。矢印キーで回転 }

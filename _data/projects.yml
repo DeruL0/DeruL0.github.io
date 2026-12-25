@@ -72,14 +72,20 @@ items:
     viewer: ctgs
     bullets:
       en:
-        - Surface Gaussians are thin and lie along the material boundary, including the walls of the inner pores.
-        - Bulk Gaussians fill the material and store its density. The density at any point is the average of the Bulk Gaussians there, weighted by opacity and distance.
+        - A hybrid Gaussian representation for industrial CT volumes that preserves the geometry of material boundaries while reconstructing the interior density field. Surface and Bulk Gaussians are optimized with separate roles.
+        - Surface Gaussians are thin, anisotropic primitives aligned with the material boundary. They preserve geometric structures such as holes and thin walls and support mesh extraction.
+        - Bulk Gaussians are compact volumetric primitives inside the material that reconstruct a continuous density field by normalized weighted averaging. A containment loss prevents leakage into air and avoids redundant storage.
+        - Files shrink by <strong>9–35×</strong> on three test objects; meshes extracted from two of them have a normalized Chamfer-L1 error of <strong>0.23–0.50%</strong>.
       zh:
-        - Surface 高斯又薄又平，贴着材料边界分布，内部孔洞的壁面也包括在内。
-        - Bulk 高斯填满材料内部，记录各处的密度。任意一点的密度，由该处的 Bulk 高斯按不透明度和距离加权平均得到。
+        - 提出一种面向工业 CT 体数据的混合高斯表示，在保持材料边界几何精度的同时重建内部密度场，由 Surface 高斯和 Bulk 高斯分工优化。
+        - Surface 高斯是与材料边界对齐的薄片状各向异性基元，能够保留孔洞、薄壁等几何结构，并支持网格提取。
+        - Bulk 高斯是分布在材料内部的紧凑体积基元，通过归一化加权平均重建连续的密度场，并以 containment loss 抑制其向空气区域泄漏，避免冗余存储。
+        - 三组测试数据的文件压缩 <strong>9～35 倍</strong>；其中两组提取网格的归一化 Chamfer-L1 误差为 <strong>0.23%～0.50%</strong>。
       ja:
-        - Surface ガウスは薄く平たい形で、内部の空隙の壁面も含めて材料境界に沿って並びます。
-        - Bulk ガウスは材料の内部を満たし、密度を保持します。任意の点の密度は、その位置の Bulk ガウスを不透明度と距離で重み付け平均して求めます。
+        - 工業用 CT ボリュームのためのハイブリッドガウス表現を提案。材料境界の幾何精度を保ちながら内部の密度場を再構成し、Surface ガウスと Bulk ガウスをそれぞれの役割に応じて最適化します。
+        - Surface ガウスは材料境界に整列した薄い異方性プリミティブで、穴や薄肉部などの幾何構造を保持し、メッシュ抽出を可能にします。
+        - Bulk ガウスは材料内部に配置されるコンパクトな体積プリミティブで、正規化加重平均により連続的な密度場を再構成します。包含損失により空気領域への漏れを抑え、冗長な記憶容量を削減します。
+        - 3 つのテストデータでファイルサイズを <strong>9～35 分の 1</strong> に圧縮。うち 2 つで評価した抽出メッシュの正規化 Chamfer-L1 誤差は <strong>0.23～0.50%</strong> です。
   - title:
       en: CT Simulation Software
       zh: CT 模拟软件
