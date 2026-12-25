@@ -197,40 +197,47 @@ html[data-show="ja"] [data-lang]:not([data-lang="ja"]) {
 }
 
 .nav a {
+  padding-block: 6px;
   color: var(--ink-3);
   text-decoration: none;
+  border-block: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
 }
 
-.nav a:hover,
+.nav a:hover { color: var(--ink); }
+
 .nav a[aria-current="page"] {
   color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 
-/* EN / 中文 / 日本語 */
+/* EN 中文 日本語: a small boxed switch, so it does not read as three more pages */
 .lang-switch {
   display: flex;
-  font-size: var(--t-sm);
+  padding: 2px;
+  font-size: var(--t-xs);
+  background: var(--wash);
+  border-radius: 6px;
 }
 
 .lang-switch button {
-  min-height: 40px;
-  padding: 0 0.2em;
+  min-height: 28px;
+  padding: 0 0.75em;
   font: inherit;
   color: var(--ink-3);
   background: none;
   border: 0;
+  border-radius: 4px;
   cursor: pointer;
+  transition: color 0.2s;
 }
 
-.lang-switch button + button::before {
-  content: "/";
-  margin-inline: 0.4em;
-  color: var(--line);
-}
+.lang-switch button:hover { color: var(--ink); }
 
-.lang-switch button:hover,
 .lang-switch button[aria-pressed="true"] {
   color: var(--ink);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--line);
 }
 
 .site-header__cta {
@@ -1331,7 +1338,9 @@ pre code {
     gap: 0;
   }
 
-  .nav a { padding-block: 7px; }
+  .nav a { padding-block: 5px; }
+  .lang-switch { margin-block: 4px; }
+  .lang-switch button { min-height: 34px; }
   .hero { gap: var(--s-5); }
   .hero__photo { order: -1; width: 8rem; }
   .display { font-size: clamp(1.875rem, 9.6vw, 3.5rem); }
