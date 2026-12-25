@@ -1,0 +1,78 @@
+{%- assign ui = site.data.ui -%}
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}" data-show="en"{% if page.lang %} data-fixed-lang{% endif %}>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}Shuyang Zhu (朱舒阳)</title>
+  <meta property="og:site_name" content="Shuyang Zhu (朱舒阳)">
+  <meta property="og:title" content="{{ page.title | default: 'Shuyang Zhu (朱舒阳)' | escape }}">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <link rel="icon" type="image/jpeg" href="/static/picture/icon.jpg">
+  <script>
+    (function(d) {
+      var l = null;
+      try { l = localStorage.getItem('lang'); } catch (e) {}
+      if (l !== 'zh' && l !== 'ja') return;
+      d.dataset.show = l;
+      if (!d.hasAttribute('data-fixed-lang')) d.lang = l === 'zh' ? 'zh-CN' : 'ja';
+    })(document.documentElement);
+  </script>
+  <script src="/static/js/analytics.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="/">{% include t.html v=ui.brand %}</a>
+      <nav class="nav" aria-label="Main">
+        {%- for item in ui.nav %}
+        {% if item.key == 'blog' and site.posts.size == 0 %}{% continue %}{% endif %}
+        <a href="{{ item.url }}"{% if page.nav == item.key %} aria-current="page"{% endif %}>{% include t.html v=item.label %}</a>
+        {%- endfor %}
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        {%- for l in ui.langs %}
+        <button type="button" data-set-lang="{{ l.code }}" lang="{{ l.html }}">{{ l.name }}</button>
+        {%- endfor %}
+      </div>
+      <a class="btn btn--solid site-header__cta" href="mailto:derulozsy@gmail.com">{% include t.html v=ui.contact %}</a>
+    </div>
+  </header>
+
+  <main class="wrap main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <a class="site-footer__brand" href="/">Shuyang Zhu</a>
+        <p>{% include t.html v=site.data.profile.affiliation %}</p>
+      </div>
+      <nav class="site-footer__links" aria-label="Footer">
+        {%- for item in ui.nav %}
+        {% if item.key == 'blog' and site.posts.size == 0 %}{% continue %}{% endif %}
+        <a href="{{ item.url }}">{% include t.html v=item.label %}</a>
+        {%- endfor %}
+      </nav>
+      <div class="site-footer__links">
+        <a href="mailto:derulozsy@gmail.com">derulozsy@gmail.com</a>
+        <a href="https://github.com/DeruL0">GitHub</a>
+        <a href="/static/file/Shuyang_Zhu_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+      </div>
+    </div>
+    <div class="wrap"><p class="site-footer__base">© {{ site.time | date: '%Y' }} Shuyang Zhu</p></div>
+  </footer>
+
+  <dialog class="viewer" aria-label="Image">
+    <button type="button" class="btn">{% include t.html v=ui.close %} ×</button>
+    <img alt="">
+  </dialog>
+  <script src="/static/js/lang.js"></script>
+  <script src="/static/js/viewer.js"></script>
+  <script src="/static/js/motion.js"></script>
+</body>
+
+</html>

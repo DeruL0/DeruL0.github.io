@@ -1,746 +1,111 @@
-<!doctype html>
-<html lang="en" class="no-js">
-
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- begin SEO -->
-  <title>Shuyang Zhu (朱舒阳) - Homepage</title>
-  <meta property="og:locale" content="en">
-  <meta property="og:site_name" content="Shuyang Zhu (朱舒阳)">
-  <meta property="og:title" content="Shuyang Zhu (朱舒阳)">
-
-  <link rel="stylesheet" href="static/css/main.css">
-  <link rel="stylesheet" href="static/css/custom.css">
-
-  <meta http-equiv="cleartype" content="on">
-  <link rel="icon" type="image/jpeg" href="./static/picture/icon.jpg">
-
-  <link rel="stylesheet" href="static/css/academicons.css" />
-  <script src="static/js/analytics.js"></script>
-</head>
-
-<body>
-  <!--[if lt IE 9]>
-  <div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
-  <![endif]-->
-
-  <!-- Language Switcher -->
-  <div id="lang-switcher">
-    <button onclick="setLang('en')" id="btn-en" class="active">EN</button>
-    <button onclick="setLang('zh')" id="btn-zh">中文</button>
-    <button onclick="setLang('ja')" id="btn-ja">日本語</button>
+---
+layout: default
+nav: home
+---
+{%- assign ui = site.data.ui -%}
+{%- assign profile = site.data.profile -%}
+{%- assign octree = site.data.projects.items | where: "id", "octree-ct" | first -%}
+{%- assign mesh = site.data.projects.items | where: "id", "projection-to-mesh" | first -%}
+{%- assign featured_papers = site.data.publications | where: "featured", true -%}
+<section class="hero">
+  <div class="hero__text">
+    <h1 class="display">Shuyang Zhu <span class="hero__alt" lang="zh-CN">朱舒阳</span></h1>
+    <p class="affiliation">{% include t.html v=profile.affiliation %}</p>
+    {%- for l in ui.langs %}
+    <p class="lead" data-lang="{{ l.code }}" lang="{{ l.html }}">{{ profile.lead[l.code] }}</p>
+    {%- endfor %}
+    {%- for l in ui.langs %}
+    <ul class="focus" data-lang="{{ l.code }}" lang="{{ l.html }}" aria-label="{{ ui.home.focus[l.code] }}">
+      {%- for f in profile.focus[l.code] %}<li>{{ f }}</li>{% endfor %}
+    </ul>
+    {%- endfor %}
+    <p class="actions">
+      <a class="btn btn--solid" href="/static/file/Shuyang_Zhu_CV.pdf" target="_blank" rel="noopener noreferrer">{% include t.html v=ui.cv %}</a>
+      <a class="btn" href="https://github.com/DeruL0">GitHub</a>
+      <a class="btn" href="mailto:derulozsy@gmail.com">{% include t.html v=ui.email %}</a>
+    </p>
   </div>
+  <img class="hero__photo" src="/static/picture/ry_profile.jpg" alt="" width="480" height="449">
+</section>
 
-  <div class="masthead">
-    <div class="masthead__inner-wrap">
-      <div class="masthead__menu">
-        <nav id="site-nav" class="greedy-nav">
-          <button><div class="navicon"></div></button>
-          <!-- One nav for all languages: setLang() swaps text (data-en/zh/ja) and href (data-target + suffix) -->
-          <ul class="visible-links">
-            <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item">
-              <div class="masthead__menu-home-item"><a href="#about-me" data-target="about-me" data-en="Shuyang Zhu's Profile" data-zh="朱舒阳" data-ja="朱舒阳のプロフィール">Shuyang Zhu's Profile</a></div>
-            </li>
-            <li class="masthead__menu-item"><a href="#about-me" data-target="about-me" data-en="Profile" data-zh="个人简介" data-ja="プロフィール">Profile</a></li>
-            <li class="masthead__menu-item"><a href="/blog/" data-en="Blog" data-zh="博客" data-ja="ブログ">Blog</a></li>
-          </ul>
-          <ul class="hidden-links hidden"></ul>
-        </nav>
-      </div>
-    </div>
-  </div>
-  <div id="main" role="main">
-    <div class="sidebar sticky">
-      <div itemscope itemtype="http://schema.org/Person" class="profile_box">
-        <div class="author__avatar">
-          <img src="static/picture/ry_profile.jpg" class="author__avatar" alt="Shuyang Zhu (朱舒阳)">
-        </div>
-        <div class="author__content">
-          <h3 class="author__name">Shuyang Zhu<span class="author__name-cjk">朱舒阳</span></h3>
-          <p class="author__bio"></p>
-        </div>
-        <div class="author__urls-wrapper">
-          <!-- <button class="btn btn--inverse">More Info & Contact</button> -->
-          <ul class="author__urls social-icons">
-            <li>
-              <div style="white-space: normal; margin-bottom: 1em;">“First Principles Thinking”</div>
-            </li>
-            <li class="contact-item"><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i><span data-en="Tokyo, Japan" data-zh="东京，日本" data-ja="東京、日本">Tokyo, Japan</span></li>
-            <li class="contact-item"><i class="fas fa-fw fa-graduation-cap" aria-hidden="true"></i><span class="line-split" data-en="Nuclear Engineering and Management,&#10;University of Tokyo" data-zh="东京大学&#10;原子力国际专攻" data-ja="東京大学&#10;原子力国際専攻">Nuclear Engineering and Management,&#10;University of Tokyo</span></li>
-            <li class="contact-item"><a href="mailto:derulozsy@gmail.com"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i>derulozsy@gmail.com</a>
-            </li>
-            <li class="contact-item"><a href="https://github.com/DeruL0"><i class="fab fa-fw fa-github" aria-hidden="true"></i>GitHub</a></li>
-          </ul>
-          <a class="sidebar-cv-link btn btn--info btn--block" href="static/file/Shuyang_Zhu_CV.pdf" target="_blank" rel="noopener noreferrer">
-            <i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i><span data-en="View CV" data-zh="CV" data-ja="CV">View CV</span>
-          </a>
-          <div class="author__urls_sm">
-            <a href="mailto:derulozsy@gmail.com"><i class="fas fa-fw fa-envelope" aria-hidden="true"></i></a>
-            <a href="https://github.com/DeruL0"><i class="fab fa-fw fa-github" aria-hidden="true"></i></a>
-            <a href="static/file/Shuyang_Zhu_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open Shuyang Zhu CV PDF"><i class="fas fa-fw fa-file-pdf" aria-hidden="true"></i></a>
-          </div>
-          <div class="sidebar-map-widget">
-            <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?cl=bfbfbf&w=300&t=n&d=Z8YEGA_4ETRiScAn7269Y4QE6YbjQ4U8QByK7GWgJ3I&ct=ffffff&co=ffffff&cmo=969696&cmn=707070"></script>
-          </div>
+<section class="section">
+  <header class="section__head section__rule">
+    <h2 class="eyebrow">{% include t.html v=ui.headings.publications %}</h2>
+    <a href="/publications/">{% include t.html v=ui.details %} →</a>
+  </header>
+  {%- for l in ui.langs %}
+  <ol class="features" data-lang="{{ l.code }}" lang="{{ l.html }}">
+    {%- for item in featured_papers %}{% include feature.html item=item lang=l.code href="/publications/" %}{% endfor %}
+  </ol>
+  {%- endfor %}
+</section>
+
+<section class="section">
+  <header class="section__head section__rule">
+    <h2 class="eyebrow">{% include t.html v=ui.headings.projects %}</h2>
+    <a href="/projects/">{% include t.html v=ui.home.all_projects %}</a>
+  </header>
+  <div class="features">
+    {%- comment -%} One slice of the octree reconstruction: density on the left, leaves on the right. The slice slider loads the
+    stored file and draws the other slices from it (static/js/octree.js). {%- endcomment %}
+    {%- assign o = site.data.octree -%}
+    {%- assign t = o.text -%}
+    {%- assign run = o.runs | first %}
+    <figure class="feature sweep sweep--octree" data-reveal data-file="{{ run.file }}" data-y0="{{ o.view.y0 }}" data-x0="{{ o.view.x0 }}" data-dy="{{ o.view.dy }}" data-dx="{{ o.view.dx }}">
+      <div class="sweep__stage">
+        <img class="sweep__right" src="/static/octree/poster.webp" alt="" width="1455" height="1040" loading="lazy">
+        <img class="sweep__left" src="/static/octree/poster-recon.webp" alt="" width="1455" height="1040" loading="lazy">
+        <span class="sweep__label" id="sweep-recon">{% include t.html v=t.recon %}</span>
+        <span class="sweep__label" id="sweep-octree">{% include t.html v=t.octree %} · {{ run.name }}</span>
+        <input type="range" min="0" max="1" step="0.01" value="0.5" autocomplete="off" aria-labelledby="sweep-recon sweep-octree">
+        <div class="sweep__bar">
+          <label class="board__slice">
+            <span>{% include t.html v=t.slice %} <output>{{ o.slices.start }}</output></span>
+            <input type="range" min="{{ o.slices.min }}" max="{{ o.slices.max }}" step="{{ o.slices.step }}" value="{{ o.slices.start }}" autocomplete="off">
+          </label>
+          <p class="board__status" role="status"><span data-when="loading">{% include t.html v=t.loading %}</span><span data-when="error">{% include t.html v=t.error %}</span></p>
         </div>
       </div>
-    </div>
-    <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="headline" content="">
-      <div class="page__inner-wrap">
-        <section class="page__content" itemprop="text">
-
-          <nav class="section-nav">
-            <a href="#-publications" data-target="-publications" data-en="Publications" data-zh="论文发表" data-ja="発表">Publications</a>
-            <a href="#-projects" data-target="-projects" data-en="Projects" data-zh="项目经历" data-ja="プロジェクト">Projects</a>
-            <a href="#-experience" data-target="-experience" data-en="Work Experience" data-zh="工作经历" data-ja="職歴">Work Experience</a>
-            <a href="#-education" data-target="-education" data-en="Education" data-zh="教育经历" data-ja="学歴">Education</a>
-            <a href="#-research" data-target="-research" data-en="Awards" data-zh="荣誉奖项" data-ja="受賞歴">Awards</a>
-          </nav>
-
-          <!-- ══════════════════════════════════════════════
-               ENGLISH CONTENT
-          ══════════════════════════════════════════════ -->
-          <div data-lang="en" class="lang-active">
-            <span id="about-me"></span>
-            <h1>Profile</h1>
-            <p>I am a graduate student at the <a href="http://www.n.t.u-tokyo.ac.jp/?lang=en">University of Tokyo</a>, working on high-performance industrial CT representation under the supervision of <a href="https://researchmap.jp/yukie/">Prof. Yukie Nagai</a>.</p>
-            <p>My research interests center on <strong>3D Reconstruction, Computer Vision</strong>, <strong>Geometry Processing</strong>, and <strong>High-Performance Computing</strong>. Specifically, I focus on:</p>
-            <ul>
-              <li>3D geometry processing and point-cloud surface reconstruction</li>
-              <li>3D Gaussian Splatting and object-level segmentation</li>
-              <li>Real-time rendering, volumetric representations, and simulation</li>
-              <li>CUDA/GPU acceleration and memory optimization for GPU/ML systems</li>
-            </ul>
-            <p>My work aims to bridge algorithmic research and practical system development, building efficient and scalable tools for 3D reconstruction, rendering, and analysis, with applications ranging from industrial CT to real-time graphics.</p>
-            <p>I am open to collaborations and opportunities in 3D vision, graphics, and GPU computing. Feel free to reach out at <a href="mailto:derulozsy@gmail.com">derulozsy@gmail.com</a>.</p>
-
-            <h1 id="-publications">Publications</h1>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <div class="badge">The Visual Computer</div>
-                <img loading="lazy" src="./static/picture/paper1.jpg" alt="paper1 illustration">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://link.springer.com/article/10.1007/s00371-024-03466-4">An automatic framework for quadrilateral surface reconstruction with partitions from 3D point clouds</a><br>
-                  <strong>Shuyang Zhu</strong> · Youlong Li · Jizhao Liu · Bin Li*
-                </p>
-                <ul>
-                  <li>Inspired by Polycube Parameterization, we propose a 4-step framework for reconstructing 3D point cloud models into quadrilateral meshes with smooth partitions.</li>
-                  <li>The resulting meshes faithfully preserve the original geometric features of the input point cloud, making them well-suited for applications such as rigging.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <div class="badge">Accepted by ICPE 2026</div>
-                <img loading="lazy" src="./static/picture/project4.png" alt="CTGS illustration">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="./static/paper/CTGS%20Hybrid%20Gaussian%20Splatting%20for%20Compact%20Industrial%20CT%20Representation.pdf">CTGS: Hybrid Gaussian Splatting for Compact Industrial CT Representation</a><br>
-                  <strong>Shuyang Zhu*</strong> · Yukie Nagai<br>
-                </p>
-                <ul>
-                  <li>An industrial CT algorithm that converts CT volumes into a compact Gaussian Splatting representation.</li>
-                  <li>Focuses on internal CT structures, including voids and variations in material density, and surface shape alignment to support downstream analysis such as surface extraction.</li>
-                  <li>Uses a hybrid model of surface and bulk Gaussians to represent material boundaries and internal attenuation, respectively; file size can be reduced to about 1/35 of the original DICOM data in the best case, with extracted meshes achieving a normalized Chamfer-L1 of about 0.23–0.50%.</li>
-                </ul>
-              </div>
-            </div>
-
-            <h1 id="-projects">Projects</h1>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project5.png" alt="Surface meshes reconstructed directly from X-ray projections, including topology changes">
-              </div>
-              <div class="paper-box-text">
-                <p><span class="paper-title">X-ray Projection-to-Mesh</span> (Ongoing)<br>
-                  <strong>Topology-Adaptive Surface Reconstruction</strong>
-                </p>
-                <ul>
-                  <li>A pipeline that generates watertight surface meshes directly from X-ray projections, without reconstructing a volume first.</li>
-                  <li>Topology can change during optimization: the mesh can split into several parts, grow through-holes, or open internal cavities, without knowing the object’s topology in advance.</li>
-                  <li>Recovers the correct topology on every test shape. Surface error is about 0.1–0.15% of the bounding-box diagonal, and each shape fits in under a minute with native CUDA acceleration.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project5.jpg" alt="Adaptive octree CT reconstruction from sparse X-ray projections">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/adaptive-ct-framework">Adaptive Octree CT Reconstruction from Sparse Projections</a> (Ongoing)<br>
-                  <strong>Compact Projection-Domain Volume Representation</strong>
-                </p>
-                <ul>
-                  <li>A pipeline that reconstructs CT volumes directly from X-ray projections into a compact adaptive octree, for storing and analyzing large industrial CT scans.</li>
-                  <li>Focuses on sharp material interfaces, thin gaps and accurate surface extraction under a fixed byte budget and sparse views: at 8 MB (232× smaller than the 1.98 GB voxel volume) it reaches 37.8 dB volume PSNR and 0.19-voxel mean surface distance, and loses only 0.55 dB when training views drop from 240 to 64.</li>
-                  <li>Uses typed octree leaves (constant, trilinear, planar step) with exact CUDA ray integration, held-out-view refinement decisions and an edge-preserving regularizer; one run takes about 9 minutes on a laptop GPU.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project2.png" alt="CT Simulation Software screenshot">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/CT-Simulation">CT Simulation Software</a><br>
-                  <strong>High-Accuracy and Customizable CT Simulation</strong>
-                </p>
-                <ul>
-                  <li>Built software to simulate CT scans from 3D models with physical accuracy.</li>
-                  <li>Included lattice generation, defect injection, physics-based compression simulation using FEM, and GPU dynamic batching for large-volume processing.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project1.png" alt="Porous CT Analysis Suite screenshot">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/Porous-CT-Processor">Porous CT Processor</a><br>
-                  <strong>Pore Network Modeling + 4D CT Analysis</strong>
-                </p>
-                <ul>
-                  <li>Designed an analysis and visualization suite with GUI for porous CT datasets.</li>
-                  <li>Integrated rendering, pore network modeling (PNM), 4D tracking of pore evolution, and GPU acceleration using CuPy.</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project3.png" alt="STL Processor screenshot">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/STL-Processor">STL Processor</a><br>
-                  <strong>DirectX 12 Mesh Processing &amp; Visualization</strong>
-                </p>
-                <ul>
-                  <li>Developed a DirectX 12 application for STL mesh repair and visualization.</li>
-                  <li>Implemented polycube parameterization, hole filling, normal correction, denoising, and smoothing.</li>
-                </ul>
-              </div>
-            </div>
-            <ul>
-              <li><strong>Additional Coursework Projects</strong><br>
-                  Implemented single-cycle and five-stage pipeline CPU architectures in <a href="https://github.com/DeruL0/Principles-of-Computer-Organization">Vivado coursework projects</a>.
-                  Created <a href="https://github.com/DeruL0/Algorithm_HW_ZSY">Godot visualizations</a> for search, graph, and tree algorithms.
-              </li>
-            </ul>
-
-            <h1 id="-experience">Work Experience</h1>
-            <ul class="experience-list">
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.08 – Present</em>:</span><div class="experience-body"><span class="experience-role"><strong>Tencent</strong>, Game Research &amp; Development Intern, Engine Research.</span><ul class="experience-detail">
-                <li><strong>Led the development of a 4D Gaussian Splatting (4DGS)-based volumetric smoke rendering solution for UE5.</strong> Owned the full process from technical research and rendering architecture design to core implementation and performance optimization, building a new real-time volumetric rendering pipeline that supports global illumination and shadow casting and matches the look of the original VDB / Niagara data.</li>
-                <li><strong>Achieved high-performance real-time rendering of about 100K Gaussian primitives.</strong> Optimized GPU compute, data representation and rendering cost, reaching about 55 MB of GPU memory per Actor and about 1.5 ms for full-screen smoke at 2K resolution.</li>
-              </ul></div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.07</em>:</span><div class="experience-body"><span class="experience-role"><strong>Polyphony Digital</strong>, Engineer Intern.</span><ul class="experience-detail">
-                <li><strong>Independently developed an interactive 3DGS segmentation tool based on FlashSplat.</strong> Handled algorithm research, solution design, core implementation and validation; without pre-baked segmentation attributes, the tool extracts object-level segments from trained 3DGS assets within seconds through interactive point selection.</li>
-                <li><strong>Designed and implemented object size calibration for the PS5 platform.</strong> From a reference segment and its real length specified in a 2D view, designed the scale-solving and model-scaling flow that maps in-game 3D objects to real physical dimensions, and implemented and validated it on a PS5 development kit.</li>
-              </ul></div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.05 – Present</em>:</span><div class="experience-body"><span class="experience-role"><strong>Synesthesias</strong>, Technical Development Intern.</span><ul class="experience-detail">
-                <li><strong>Led end-to-end development of a 3D point-cloud wall inclination measurement algorithm.</strong> Owned algorithm design, implementation, optimization and accuracy validation. Combined SVD plane fitting, depth layering and connected-component analysis to extract the main wall surface from point clouds with vegetation occlusion and protrusions, and used robust regression to measure inclination with millimeter-level accuracy.</li>
-                <li><strong>Developing features for CityVision, a 3D urban landscape design tool.</strong> Built on Unity and PLATEAU 3D city models; responsible for requirements analysis, interaction design, geometric computation, implementation and testing of features such as interactive area measurement.</li>
-              </ul></div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.04 – .05</em>:</span><div class="experience-body"><span class="experience-role"><strong>Fixstars</strong>, Year-round Intern.</span><ul class="experience-detail">
-                <li><strong>Led low-VRAM inference optimization for the Open-Sora 2 video generation model.</strong> Owned VRAM bottleneck analysis, optimization design, core implementation and performance validation, combining lazy loading, unified memory and cache residency management to optimize weight loading and GPU memory use.</li>
-                <li><strong>Reduced peak inference VRAM from 39.7 GB to 20.93 GB (about 47% lower).</strong> Without model quantization, the model now runs on a single 24 GB GPU, which it previously could not.</li>
-              </ul></div></div></li>
-            </ul>
-
-            <h1 id="-education">Education</h1>
-            <ul class="date-list">
-              <li><div class="experience-entry"><span class="experience-date"><em>2025.10 – Present</em>:</span><div class="experience-body">M.E. candidate, Nuclear Engineering and Management, the University of Tokyo, Tokyo, Japan.</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2024.10 – 2025.03</em>:</span><div class="experience-body">Special Auditor, Dept. of Electronics and Information Engineering, Hokkaido University, Sapporo, Japan.</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2021.09 – 2025.07</em>:</span><div class="experience-body">B.E. in Digital Media Technology, Lanzhou University, Lanzhou, China.</div></div></li>
-            </ul>
-
-            <h1 id="-research">Awards</h1>
-            <ul class="date-list">
-              <li><div class="experience-entry"><span class="experience-date"><em>2025</em>:</span><div class="experience-body">The University of Tokyo Fellowship.</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2023</em>:</span><div class="experience-body">9th "Internet+" Innovation and Entrepreneurship Competition, Gansu Province Gold Award.</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2022</em>:</span><div class="experience-body">13th BlueBridge Cup, Gansu Province Third Prize.</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2022–2024</em>:</span><div class="experience-body">Lanzhou University Scholarship.</div></div></li>
-            </ul>
-
-            <div class="logo-row" style="margin-top:40px;text-align:center;">
-              <img loading="lazy" src="./static/picture/LZU.jpg" style="height:80px;" alt="Lanzhou University" />
-              <img loading="lazy" src="./static/picture/Hokudai.jpg" style="height:80px;" alt="Hokkaido University" />
-              <img loading="lazy" src="./static/picture/Utokyo.jpg" style="height:80px;" alt="University of Tokyo" />
-            </div>
-          </div><!-- /en -->
-
-          <!-- ══════════════════════════════════════════════
-               中文内容
-          ══════════════════════════════════════════════ -->
-          <div data-lang="zh">
-            <span id="about-me-zh"></span>
-            <h1>个人简介</h1>
-            <p>你好，我是朱舒阳，目前于<a href="http://www.n.t.u-tokyo.ac.jp/?lang=en">东京大学</a>工学系研究科就读（M2），在<a href="https://researchmap.jp/yukie/">长井超慧准教授</a>的指导下，研究工业 CT 数据的三维重建与高效表示。</p>
-            <p>技术方向：</p>
-            <ul>
-              <li>三维重建与几何处理：点云表面重建、网格处理</li>
-              <li>3D Gaussian Splatting：表示、渲染与物体级分割</li>
-              <li>实时渲染：体渲染、UE5 渲染管线</li>
-              <li>GPU 高性能计算：CUDA 加速、显存优化</li>
-            </ul>
-            <p>欢迎三维视觉、计算机图形学与 GPU 计算方向的工作机会与科研合作。联系邮箱：<a href="mailto:derulozsy@gmail.com">derulozsy@gmail.com</a></p>
-
-            <h1 id="-publications-zh">论文发表</h1>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <div class="badge">The Visual Computer</div>
-                <img loading="lazy" src="./static/picture/paper1.jpg" alt="论文示意图">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://link.springer.com/article/10.1007/s00371-024-03466-4">An automatic framework for quadrilateral surface reconstruction with partitions from 3D point clouds</a><br>
-                  <strong>Shuyang Zhu</strong> · Youlong Li · Jizhao Liu · Bin Li*
-                </p>
-                <ul>
-                  <li>受 Polycube 参数化启发，提出一套四步框架，将三维点云自动重建为分区平滑的四边形网格：一维骨架提取 → 骨架驱动分割 → 初始网格生成 → 进化式重建。</li>
-                  <li>重建网格能较好保留原始几何特征，可直接用于骨骼绑定等下游任务。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <div class="badge">Accepted by ICPE 2026</div>
-                <img loading="lazy" src="./static/picture/project4.png" alt="CTGS 示意图">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="./static/paper/CTGS%20Hybrid%20Gaussian%20Splatting%20for%20Compact%20Industrial%20CT%20Representation.pdf">CTGS: Hybrid Gaussian Splatting for Compact Industrial CT Representation</a><br>
-                  <strong>Shuyang Zhu*</strong> · Yukie Nagai<br>
-                </p>
-                <ul>
-                  <li>将工业 CT 体数据转换为紧凑的 Gaussian Splatting 表示。</li>
-                  <li>用“表面高斯 + 体积高斯”的混合模型，分别刻画材料边界和内部密度分布。空洞、密度变化等内部结构都能保留，便于后续的表面提取与分析。</li>
-                  <li>存储量最低可压缩到原始 DICOM 数据的约 1/35，提取网格的归一化 Chamfer-L1 为 0.23%～0.50%。</li>
-                </ul>
-              </div>
-            </div>
-
-            <h1 id="-projects-zh">项目经历</h1>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project5.png" alt="直接从 X 射线投影重建表面网格及其拓扑变化">
-              </div>
-              <div class="paper-box-text">
-                <p><span class="paper-title">X 射线投影到表面网格</span>（进行中）<br>
-                  <strong>拓扑自适应表面重建</strong>
-                </p>
-                <ul>
-                  <li>跳过体数据重建，直接从 X 射线投影优化出水密的表面网格。</li>
-                  <li>优化过程中拓扑可以自动变化，比如分裂成多个部件、生成通孔或内部空腔，不需要预先知道物体的拓扑。</li>
-                  <li>所有测试形状的拓扑都被正确恢复。表面误差约为包围盒对角线的 0.1%～0.15%，基于原生 CUDA 实现，单个形状拟合不到 1 分钟。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project5.jpg" alt="基于自适应八叉树的稀疏 X 射线投影 CT 重建结果">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/adaptive-ct-framework">基于自适应八叉树的稀疏视角 CT 重建</a>（进行中）<br>
-                  <strong>紧凑的投影域体数据表示</strong>
-                </p>
-                <ul>
-                  <li>直接从 X 射线投影重建出紧凑的自适应八叉树体数据，用于大规模工业 CT 数据的存储与分析。</li>
-                  <li>在固定存储预算和稀疏视角下，重点保证材料界面清晰、细缝不丢失、表面提取准确。
-                    <ul>
-                      <li>8 MB 存储（约为 1.98 GB 原始体素数据的 1/232）下，体积 PSNR 达 37.8 dB，平均表面距离 0.19 体素。</li>
-                      <li>训练视角从 240 减到 64，PSNR 仅下降 0.55 dB。</li>
-                    </ul>
-                  </li>
-                  <li>八叉树叶节点支持常数、三线性、平面阶跃三种类型，配合精确的 CUDA 射线积分、基于留出视角的细分决策和保边正则。笔记本 GPU 上单次训练约 9 分钟。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project2.png" alt="CT 模拟软件截图">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/CT-Simulation">CT 模拟软件</a><br>
-                  <strong>高精度、可定制的 CT 仿真</strong>
-                </p>
-                <ul>
-                  <li>开发了一套从三维模型出发、按物理规律模拟 CT 扫描的软件。</li>
-                  <li>支持晶格结构生成、缺陷注入和基于有限元（FEM）的压缩仿真，并用 GPU 动态批处理处理大体积数据。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project1.png" alt="多孔 CT 分析软件截图">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/Porous-CT-Processor">多孔介质 CT 处理器</a><br>
-                  <strong>孔隙网络建模与 4D CT 分析</strong>
-                </p>
-                <ul>
-                  <li>开发了带图形界面的多孔介质 CT 数据分析与可视化工具。</li>
-                  <li>集成三维渲染、孔隙网络建模（PNM）和孔隙演化的 4D 追踪，并用 CuPy 实现 GPU 加速。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project3.png" alt="STL 处理工具截图">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/STL-Processor">STL 处理工具</a><br>
-                  <strong>基于 DirectX 12 的网格处理与可视化</strong>
-                </p>
-                <ul>
-                  <li>基于 DirectX 12 开发的 STL 网格修复与可视化程序。</li>
-                  <li>实现了 Polycube 参数化、孔洞修补、法向修正、去噪与平滑。</li>
-                </ul>
-              </div>
-            </div>
-            <ul>
-              <li><strong>课程项目</strong>：在 Vivado 中<a href="https://github.com/DeruL0/Principles-of-Computer-Organization">实现单周期与五级流水线 CPU</a>；用 Godot 制作搜索、图与树算法的<a href="https://github.com/DeruL0/Algorithm_HW_ZSY">可视化演示</a>。
-              </li>
-            </ul>
-
-            <h1 id="-experience-zh">工作经历</h1>
-            <ul class="experience-list">
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.08 – 至今</em>：</span><div class="experience-body"><span class="experience-role"><strong>腾讯</strong>，Game Research &amp; Development Intern, Engine Research。</span><ul class="experience-detail">
-                <li><strong>主导基于 4D Gaussian Splatting（4DGS）的 UE5 体积烟雾渲染方案研发。</strong>负责从技术调研、渲染架构设计到核心实现及性能优化的完整流程，构建新的实时体积渲染管线，支持全局光照与阴影投射，并实现与原始 VDB / Niagara 数据一致的视觉表现。</li>
-                <li><strong>实现十万量级高斯基元的高性能实时渲染。</strong>针对 GPU 计算、数据表示及渲染开销开展优化，单个 Actor 显存占用约 55 MB，在 2K 分辨率下实现全屏烟雾约 1.5 ms 的渲染耗时。</li>
-              </ul></div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.07</em>：</span><div class="experience-body"><span class="experience-role"><strong>Polyphony Digital</strong>，Engineer Intern。</span><ul class="experience-detail">
-                <li><strong>独立负责基于 FlashSplat 的 3DGS 交互式分割工具研发。</strong>完成算法调研、方案设计、核心实现与功能验证，无需预烘焙分割属性，即可通过交互式点选，在数秒内从训练完成的 3DGS 资产中提取物体级分割结果。</li>
-                <li><strong>负责 PS5 平台物体尺寸标定功能的设计与实现。</strong>基于用户在 2D 视图中指定的参考线段及真实长度，设计尺度解算与模型缩放流程，实现游戏内三维物体与真实物理尺寸的对应，并在 PS5 开发机上完成实现与验证。</li>
-              </ul></div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.05 – 至今</em>：</span><div class="experience-body"><span class="experience-role"><strong>Synesthesias</strong>，技术开发实习生。</span><ul class="experience-detail">
-                <li><strong>主导三维点云墙面倾斜测量算法的端到端研发。</strong>负责算法设计、实现、优化及精度验证。结合 SVD 平面拟合、深度分层与连通域分析，解决植被遮挡、墙面凸起等复杂点云条件下的主体墙面提取问题，并通过稳健回归实现毫米级精度的倾斜测量。</li>
-                <li><strong>负责 CityVision 三维城市景观设计工具的功能研发。</strong>基于 Unity 与 PLATEAU 3D 城市模型，承担交互式面积测量等功能的需求分析、交互设计、几何计算、程序实现及测试。</li>
-              </ul></div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.04 – .05</em>：</span><div class="experience-body"><span class="experience-role"><strong>Fixstars</strong>，通年实习生。</span><ul class="experience-detail">
-                <li><strong>主导 Open-Sora 2 视频生成模型的低显存推理优化。</strong>负责显存瓶颈分析、优化方案设计、核心实现及性能验证，结合延迟加载（Lazy Loading）、统一内存（Unified Memory）与缓存驻留管理，优化模型权重加载及 GPU 显存使用。</li>
-                <li><strong>将推理峰值显存从 39.7 GB 降至 20.93 GB，降低约 47%。</strong>在无需模型量化的条件下，使原本无法在 24 GB 显卡上运行的模型实现单卡推理。</li>
-              </ul></div></div></li>
-            </ul>
-
-            <h1 id="-education-zh">教育经历</h1>
-            <ul class="date-list">
-              <li><div class="experience-entry"><span class="experience-date"><em>2025.10 – 至今</em>：</span><div class="experience-body">修士在读，东京大学 工学系研究科 原子力国际专攻（核工程与管理），日本东京。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2024.10 – 2025.03</em>：</span><div class="experience-body">特别听讲生（访问学习），北海道大学 工学部 信息电子工学科，日本札幌。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2021.09 – 2025.07</em>：</span><div class="experience-body">工学学士，兰州大学 数字媒体技术专业（新闻与传播学院），中国兰州。</div></div></li>
-            </ul>
-
-            <h1 id="-research-zh">荣誉奖项</h1>
-            <ul class="date-list">
-              <li><div class="experience-entry"><span class="experience-date"><em>2025</em>：</span><div class="experience-body">东京大学 Fellowship 奖学金。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2023</em>：</span><div class="experience-body">第九届“互联网+”创新创业大赛 甘肃省金奖。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2022</em>：</span><div class="experience-body">第十三届蓝桥杯 甘肃省三等奖。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2022–2024</em>：</span><div class="experience-body">兰州大学奖学金。</div></div></li>
-            </ul>
-
-            <div class="logo-row" style="margin-top:40px;text-align:center;">
-              <img loading="lazy" src="./static/picture/LZU.jpg" style="height:80px;" alt="兰州大学" />
-              <img loading="lazy" src="./static/picture/Hokudai.jpg" style="height:80px;" alt="北海道大学" />
-              <img loading="lazy" src="./static/picture/Utokyo.jpg" style="height:80px;" alt="东京大学" />
-            </div>
-          </div><!-- /zh -->
-
-          <!-- ══════════════════════════════════════════════
-               日本語コンテンツ
-          ══════════════════════════════════════════════ -->
-          <div data-lang="ja">
-            <span id="about-me-ja"></span>
-            <h1>プロフィール</h1>
-            <p><a href="http://www.n.t.u-tokyo.ac.jp/">東京大学</a>の大学院生として、<a href="https://researchmap.jp/yukie/">長井超慧准教授</a>の指導のもと、高性能な工業用 CT 表現に関する研究に取り組んでいます。</p>
-            <p>研究関心は<strong>3D 再構成、コンピュータビジョン</strong>、<strong>幾何処理</strong>、<strong>高性能計算</strong>を中心としており、具体的には以下の分野に取り組んでいます：</p>
-            <ul>
-              <li>3D 幾何処理と点群表面再構成</li>
-              <li>3D Gaussian Splatting と物体単位のセグメンテーション</li>
-              <li>リアルタイムレンダリング、ボリューム表現、シミュレーション</li>
-              <li>CUDA/GPU 高速化と GPU/ML システムの GPU メモリ最適化</li>
-            </ul>
-            <p>アルゴリズム研究と実用的なシステム開発を橋渡しし、工業用 CT からリアルタイムグラフィックスまで、3D 再構成・レンダリング・解析のための効率的でスケーラブルなツールの開発を目指しています。</p>
-            <p>3D ビジョン、グラフィックス、GPU 計算分野での共同研究や就業機会を歓迎しています。お気軽にご連絡ください：<a href="mailto:derulozsy@gmail.com">derulozsy@gmail.com</a></p>
-
-            <h1 id="-publications-ja">発表</h1>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <div class="badge">The Visual Computer</div>
-                <img loading="lazy" src="./static/picture/paper1.jpg" alt="論文図">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://link.springer.com/article/10.1007/s00371-024-03466-4">An automatic framework for quadrilateral surface reconstruction with partitions from 3D point clouds</a><br>
-                  <strong>Shuyang Zhu</strong> · Youlong Li · Jizhao Liu · Bin Li*
-                </p>
-                <ul>
-                  <li>Polycube パラメータ化に着想を得て、三次元点群モデルをなめらかなパーティション付き四辺形メッシュに再構成する 4 ステップのフレームワーク（1D スケルトン抽出・スケルトン駆動分割・初期メッシュ生成・進化的再構成）を提案。</li>
-                  <li>生成されたメッシュは元の点群の幾何学的特徴を忠実に保持し、スキニングなどの用途に適しています。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <div class="badge">Accepted by ICPE 2026</div>
-                <img loading="lazy" src="./static/picture/project4.png" alt="CTGS 図">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="./static/paper/CTGS%20Hybrid%20Gaussian%20Splatting%20for%20Compact%20Industrial%20CT%20Representation.pdf">CTGS: Hybrid Gaussian Splatting for Compact Industrial CT Representation</a><br>
-                  <strong>Shuyang Zhu*</strong> · Yukie Nagai<br>
-                </p>
-                <ul>
-                  <li>CT ボリュームをコンパクトな Gaussian Splatting 表現へ変換する、工業用 CT アルゴリズムです。</li>
-                  <li>空隙や材料密度の変化などの CT 内部構造と表面形状の整合に着目し、表面抽出などの後続の解析ワークフローに適しています。</li>
-                  <li>表面ガウスと体積ガウスのハイブリッドモデルを採用し、材料境界と内部の減衰分布をそれぞれ表現します。ファイルサイズは最小で元の DICOM データの約 1/35 となり、抽出メッシュの正規化 Chamfer-L1 は約 0.23～0.50% です。</li>
-                </ul>
-              </div>
-            </div>
-
-            <h1 id="-projects-ja">プロジェクト</h1>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project5.png" alt="X 線投影から直接再構成した表面メッシュとトポロジー変化">
-              </div>
-              <div class="paper-box-text">
-                <p><span class="paper-title">X 線投影から表面メッシュへ</span>（進行中）<br>
-                  <strong>トポロジー適応型表面再構成</strong>
-                </p>
-                <ul>
-                  <li>ボリュームを先に再構成することなく、X 線投影から直接、水密な表面メッシュを生成するパイプラインです。</li>
-                  <li>最適化中にトポロジーを変更でき、メッシュが複数の部分に分かれたり、貫通穴や内部空洞が形成されたりします。物体のトポロジーを事前に知る必要はありません。</li>
-                  <li>すべてのテスト形状で正しいトポロジーを復元しました。表面誤差はバウンディングボックス対角線の約 0.1～0.15%で、ネイティブ CUDA により各形状を 1 分未満でフィッティングできます。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project5.jpg" alt="適応八分木による疎 X 線投影 CT 再構成結果">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/adaptive-ct-framework">適応八分木による疎投影 CT 再構成</a>（進行中）<br>
-                  <strong>コンパクトな投影領域ボリューム表現</strong>
-                </p>
-                <ul>
-                  <li>X 線投影から CT ボリュームを直接コンパクトな適応八分木として再構成し、大規模な産業用 CT データの保存と解析に用いるパイプラインです。</li>
-                  <li>材料界面の鮮明さ、細い隙間、正確な表面抽出に重点を置き、固定バイト予算と疎ビューに対応します。8 MB（1.98 GB のボクセルボリュームの 1/232）でボリューム PSNR 37.8 dB、平均表面距離 0.19 ボクセルを達成し、学習ビューを 240 から 64 に減らしても低下は 0.55 dB のみです。</li>
-                  <li>定数・三線形・平面ステップの 3 種類の葉、厳密な CUDA レイ積分、保留ビューに基づく細分化の判定、エッジ保存正則化を組み合わせ、ノート PC の GPU で 1 回の学習は約 9 分です。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project2.png" alt="CT シミュレーションソフトのスクリーンショット">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/CT-Simulation">CT シミュレーションソフトウェア</a><br>
-                  <strong>高精度・カスタマイズ可能な CT シミュレーション</strong>
-                </p>
-                <ul>
-                  <li>3D モデルから物理的精度で CT スキャンをシミュレートするソフトウェアを開発。</li>
-                  <li>格子構造生成、欠陥注入、FEM を用いた物理ベースの圧縮シミュレーション、大規模ボリューム向けの GPU 動的バッチ処理を含みます。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project1.png" alt="多孔質 CT 解析ツールのスクリーンショット">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/Porous-CT-Processor">多孔質 CT プロセッサ</a><br>
-                  <strong>孔隙ネットワークモデリング + 4D CT 解析</strong>
-                </p>
-                <ul>
-                  <li>GUI を備えた、多孔質 CT データの解析・可視化スイートを設計。</li>
-                  <li>レンダリング、孔隙ネットワークモデリング（PNM）、孔隙進化の 4D 追跡、CuPy による GPU 高速化を統合しています。</li>
-                </ul>
-              </div>
-            </div>
-            <div class="paper-box">
-              <div class="paper-box-image">
-                <img loading="lazy" src="./static/picture/project3.png" alt="STL プロセッサのスクリーンショット">
-              </div>
-              <div class="paper-box-text">
-                <p><a href="https://github.com/DeruL0/STL-Processor">STL プロセッサ</a><br>
-                  <strong>DirectX 12 メッシュ処理・可視化</strong>
-                </p>
-                <ul>
-                  <li>STL メッシュ修復と可視化のための DirectX 12 アプリケーションを開発。</li>
-                  <li>Polycube パラメータ化、穴埋め、法線補正、ノイズ除去、平滑化を実装。</li>
-                </ul>
-              </div>
-            </div>
-            <ul>
-              <li><strong>授業関連プロジェクト</strong><br>
-                  <a href="https://github.com/DeruL0/Principles-of-Computer-Organization">Vivado ハードウェア設計プロジェクト</a>で単一サイクルと 5 段パイプライン CPU アーキテクチャを実装。
-                  検索、グラフ、木アルゴリズムの <a href="https://github.com/DeruL0/Algorithm_HW_ZSY">Godot 可視化</a>を作成。
-              </li>
-            </ul>
-
-            <h1 id="-experience-ja">職歴</h1>
-            <ul class="experience-list">
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.08 – 現在</em>：</span><div class="experience-body"><span class="experience-role"><strong>テンセント</strong>、Game Research &amp; Development Intern, Engine Research。</span><ul class="experience-detail">
-                <li><strong>4D Gaussian Splatting（4DGS）に基づく UE5 向け体積煙レンダリング手法の研究開発を主導。</strong>技術調査、レンダリングアーキテクチャ設計からコア実装、性能最適化までを一貫して担当し、グローバルイルミネーションと影の投影に対応した新しいリアルタイム体積レンダリングパイプラインを構築。元の VDB / Niagara データと一致する見た目を実現。</li>
-                <li><strong>10 万オーダーのガウシアンプリミティブを高性能にリアルタイム描画。</strong>GPU 計算、データ表現、描画コストを最適化し、1 アクターあたりの GPU メモリ使用量は約 55 MB、2K 解像度での全画面の煙の描画は約 1.5 ms。</li>
-              </ul></div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.07</em>：</span><div class="experience-body"><span class="experience-role"><strong>ポリフォニー・デジタル</strong>、エンジニア（インターン）。</span><ul class="experience-detail">
-                <li><strong>FlashSplat ベースの 3DGS インタラクティブセグメンテーションツールの開発を単独で担当。</strong>アルゴリズム調査、方式設計、コア実装、機能検証までを行い、セグメンテーション属性の事前ベイクなしで、クリック操作により学習済み 3DGS アセットから物体単位のセグメントを数秒で抽出。</li>
-                <li><strong>PS5 向けオブジェクトサイズキャリブレーション機能を設計・実装。</strong>2D ビュー上で指定された参照線分と実寸をもとに、スケール算出とモデルの拡縮処理を設計し、ゲーム内 3D オブジェクトを実際の物理サイズに対応させた。PS5 開発機上で実装・検証まで完了。</li>
-              </ul></div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.05 – 現在</em>：</span><div class="experience-body"><span class="experience-role"><strong>シナスタジア</strong>、技術開発インターン。</span><ul class="experience-detail">
-                <li><strong>3 次元点群による壁面傾斜計測アルゴリズムの開発をエンドツーエンドで主導。</strong>アルゴリズム設計、実装、最適化、精度検証を担当。SVD 平面フィッティング、深度レイヤリング、連結成分解析を組み合わせ、植生による遮蔽や壁面の突起を含む点群から主壁面を抽出し、ロバスト回帰によりミリ単位の精度で傾斜を計測。</li>
-                <li><strong>3D 都市景観設計ツール CityVision の機能開発を担当。</strong>Unity と PLATEAU 3D 都市モデルを基盤に、インタラクティブな面積計測などの機能について要件分析、インタラクション設計、幾何計算、実装、テストを担当。</li>
-              </ul></div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2026.04 – .05</em>：</span><div class="experience-body"><span class="experience-role"><strong>フィックスターズ</strong>、通年インターン。</span><ul class="experience-detail">
-                <li><strong>動画生成モデル Open-Sora 2 の省メモリ推論最適化を主導。</strong>VRAM のボトルネック分析、最適化方針の設計、コア実装、性能検証を担当し、遅延ロード（Lazy Loading）、ユニファイドメモリ（Unified Memory）、キャッシュ常駐管理を組み合わせてモデル重みのロードと GPU メモリ使用を最適化。</li>
-                <li><strong>推論時のピーク VRAM を 39.7 GB から 20.93 GB へ約 47% 削減。</strong>モデルの量子化なしで、従来は 24 GB GPU 上で動作しなかったモデルを単一 GPU で推論可能にした。</li>
-              </ul></div></div></li>
-            </ul>
-
-            <h1 id="-education-ja">学歴</h1>
-            <ul class="date-list">
-              <li><div class="experience-entry"><span class="experience-date"><em>2025.10 – 現在</em>：</span><div class="experience-body">修士課程、東京大学 大学院工学系研究科 原子力国際専攻、東京、日本。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2024.10 – 2025.03</em>：</span><div class="experience-body">特別聴講学生、北海道大学 工学部 情報エレクトロニクス学科、札幌、日本。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2021.09 – 2025.07</em>：</span><div class="experience-body">工学学士、蘭州大学 新聞与伝播学院 デジタルメディア技術専攻、蘭州、中国。</div></div></li>
-            </ul>
-
-            <h1 id="-research-ja">受賞歴</h1>
-            <ul class="date-list">
-              <li><div class="experience-entry"><span class="experience-date"><em>2025</em>：</span><div class="experience-body">東京大学フェローシップ（University of Tokyo Fellowship）。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2023</em>：</span><div class="experience-body">第 9 回「インターネット+」イノベーション・起業コンテスト 甘粛省金賞。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2022</em>：</span><div class="experience-body">第 13 回ブルーブリッジカップ 甘粛省三等賞。</div></div></li>
-              <li><div class="experience-entry"><span class="experience-date"><em>2022–2024</em>：</span><div class="experience-body">蘭州大学奨学金。</div></div></li>
-            </ul>
-
-            <div class="logo-row" style="margin-top:40px;text-align:center;">
-              <img loading="lazy" src="./static/picture/LZU.jpg" style="height:80px;" alt="蘭州大学" />
-              <img loading="lazy" src="./static/picture/Hokudai.jpg" style="height:80px;" alt="北海道大学" />
-              <img loading="lazy" src="./static/picture/Utokyo.jpg" style="height:80px;" alt="東京大学" />
-            </div>
-          </div><!-- /ja -->
-
-        </section>
+      {%- for l in ui.langs %}
+      <figcaption data-lang="{{ l.code }}" lang="{{ l.html }}">
+        <h3 class="feature__title"><a href="/projects/#{{ octree.id }}">{{ octree.title[l.code] }}</a></h3>
+        <p class="feature__desc">{{ octree.summary[l.code] }}</p>
+      </figcaption>
+      {%- endfor %}
+    </figure>
+    {%- comment -%} Two registered renders of the same objects; the range input moves the line between them. {%- endcomment %}
+    <figure class="feature sweep" data-reveal>
+      <div class="sweep__stage">
+        <img class="sweep__right" src="/static/picture/hero-xray.webp" alt="" width="2400" height="800" loading="lazy">
+        <img class="sweep__left" src="/static/picture/hero-mesh.webp" alt="" width="2400" height="800" loading="lazy">
+        <span class="sweep__label" id="sweep-mesh">{% include t.html v=ui.sweep.mesh %}</span>
+        <span class="sweep__label" id="sweep-xray">{% include t.html v=ui.sweep.xray %}</span>
+        <input type="range" min="0" max="1" step="0.01" value="0.5" autocomplete="off" aria-labelledby="sweep-mesh sweep-xray">
       </div>
-    </article>
+      {%- for l in ui.langs %}
+      <figcaption data-lang="{{ l.code }}" lang="{{ l.html }}">
+        <div class="feature__head">
+          <h3 class="feature__title"><a href="/projects/#{{ mesh.id }}">{{ mesh.title[l.code] }}</a></h3>
+          <span class="tag">{{ mesh.status[l.code] }}</span>
+        </div>
+        <p class="feature__desc">{{ mesh.summary[l.code] }}</p>
+      </figcaption>
+      {%- endfor %}
+    </figure>
   </div>
+</section>
 
-  <script src="static/js/main.min.js"></script>
-  <script>
-    var HTML_LANG = { en: 'en', zh: 'zh-CN', ja: 'ja' };
-
-    // Theme's updateNav() puts back only one hidden item per call; repeat so a big widen restores all of them.
-    function fitNav() {
-      if (typeof updateNav !== 'function') return;
-      for (var i = 0; i < 7; i++) updateNav();
-    }
-    window.addEventListener('resize', fitNav);
-
-    function setLang(lang, shouldTrack) {
-      if (shouldTrack === undefined) shouldTrack = true;
-      document.documentElement.lang = HTML_LANG[lang];
-      document.querySelectorAll('[data-lang]').forEach(function(el) {
-        el.classList.toggle('lang-active', el.dataset.lang === lang);
-      });
-      // Sidebar and nav labels carry data-en/zh/ja. Nav items may sit in .hidden-links after greedy-nav moved them.
-      document.querySelectorAll('[data-en]').forEach(function(el) {
-        el.textContent = el.dataset[lang];
-      });
-      document.querySelectorAll('a[data-target]').forEach(function(a) {
-        a.setAttribute('href', '#' + a.dataset.target + (lang === 'en' ? '' : '-' + lang));
-      });
-      ['en', 'zh', 'ja'].forEach(function(l) {
-        var btn = document.getElementById('btn-' + l);
-        if (btn) {
-          btn.classList.toggle('active', l === lang);
-          btn.setAttribute('aria-pressed', l === lang);
-        }
-      });
-      try { localStorage.setItem('lang', lang); } catch (e) {}
-      fitNav(); // labels changed width
-      if (shouldTrack && typeof window.trackAnalyticsEvent === 'function') {
-        window.trackAnalyticsEvent('switch_language', { language: lang });
-      }
-    }
-    (function() {
-      // A link like #-projects-zh names its language explicitly; it wins over the saved choice.
-      var hash = decodeURIComponent(location.hash.slice(1));
-      var m = hash.match(/-(zh|ja)$/);
-      var saved = null;
-      try { saved = localStorage.getItem('lang'); } catch (e) {}
-      var lang = m ? m[1] : (hash && document.getElementById(hash) ? 'en' : (saved || 'en'));
-      setLang(lang, false);
-      var target = hash && document.getElementById(hash);
-      if (target) target.scrollIntoView();
-    })();
-  </script>
-  <script>
-    (function () {
-      var wrapper = document.querySelector('.sidebar-map-widget');
-      var resizeObserver = null;
-      var observedTarget = null;
-      var rafId = null;
-
-      function getMapTarget() {
-        if (!wrapper) return null;
-        return wrapper.querySelector('#mapmyvisitors-widget');
-      }
-
-      function observeMapTarget() {
-        if (!resizeObserver) return;
-        var target = getMapTarget();
-        if (!target || target === observedTarget) return;
-        if (observedTarget) {
-          resizeObserver.unobserve(observedTarget);
-        }
-        observedTarget = target;
-        resizeObserver.observe(target);
-      }
-
-      function scaleSidebarMap() {
-        if (!wrapper) return;
-        var target = getMapTarget();
-        if (!target) return;
-        // Reset transform before measuring natural size
-        target.style.transform = '';
-        target.style.transformOrigin = '';
-        wrapper.style.height = '';
-        var naturalW = target.offsetWidth || target.scrollWidth;
-        var naturalH = target.offsetHeight || target.scrollHeight;
-        var available = wrapper.clientWidth;
-        if (!naturalW || !naturalH || !available) return;
-        var scale = Math.min(1, available / naturalW);
-        target.style.transformOrigin = 'top center';
-        target.style.transform = 'scale(' + scale + ')';
-        wrapper.style.height = Math.ceil(naturalH * scale) + 'px';
-      }
-
-      function requestScaleSidebarMap() {
-        observeMapTarget();
-        if (rafId !== null) return;
-        rafId = window.requestAnimationFrame(function () {
-          rafId = null;
-          scaleSidebarMap();
-        });
-      }
-
-      if ('ResizeObserver' in window && wrapper) {
-        resizeObserver = new ResizeObserver(requestScaleSidebarMap);
-        resizeObserver.observe(wrapper);
-      }
-
-      if ('MutationObserver' in window && wrapper) {
-        new MutationObserver(requestScaleSidebarMap).observe(wrapper, {
-          childList: true,
-          subtree: true
-        });
-      }
-
-      window.addEventListener('load', requestScaleSidebarMap);
-      window.addEventListener('resize', requestScaleSidebarMap);
-      // Retry after the external widget script and its async data have rendered.
-      setTimeout(requestScaleSidebarMap, 300);
-      setTimeout(requestScaleSidebarMap, 1000);
-      setTimeout(requestScaleSidebarMap, 3000);
-    })();
-  </script>
-</body>
-
-</html>
+{% if site.posts.size > 0 %}
+<section class="section">
+  <header class="section__head section__rule">
+    <h2 class="eyebrow">{% include t.html v=ui.home.writing %}</h2>
+    <a href="/blog/">{% include t.html v=ui.home.all_posts %}</a>
+  </header>
+  <ul class="posts">
+    {%- for post in site.posts limit: 3 %}
+    <li data-reveal><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time><a href="{{ post.url }}" lang="{{ post.lang | default: 'en' }}">{{ post.title | escape }}</a></li>
+    {%- endfor %}
+  </ul>
+</section>
+{% endif %}
+<script src="/static/js/octree.js" defer></script>

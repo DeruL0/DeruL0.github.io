@@ -1,0 +1,37 @@
+# The octree view on /projects/ (_includes/octree.html). Scan: Motor frame, 790 x 999 x 999 voxels = 3.15 GB as float32
+# (public, see `source`). Runs of the octree project: E148 for 8 MB, E149 for the other sizes and view counts; surface is the
+# mean of both directions, as in the paper's tables. Files come from tools/export_octree.py.
+view: { y0: 98, x0: 20, dy: 693, dx: 970, zoom: 120, y: 420, x: 590 }   # voxels; zoom box starts centred on (y, x)
+slices: { min: 100, max: 640, step: 10, start: 200, of: 790 }
+runs:                       # selectable; the first loads by itself
+  - { name: 2 MB, file: /static/octree/2mb.bin, ratio: "1,602×", psnr: 45.49, surface: "0.035", leaves: "424,038" }
+  - { name: 8 MB, file: /static/octree/8mb.bin, ratio: "399×", psnr: 46.44, surface: "0.026", leaves: "1,515,002" }
+charts:                     # x: position along the axis, 0 to 1, log scale
+  - title: { en: PSNR by file size (256 views), zh: 文件大小与 PSNR（256 个视角）, ja: ファイルサイズと PSNR（256 ビュー） }
+    points: [{ x: 0, at: 2 MB, psnr: 45.49 }, { x: 0.333, at: 4 MB, psnr: 46.36 }, { x: 0.667, at: 8 MB, psnr: 46.44 }, { x: 1, at: 16 MB, psnr: 46.26 }]
+  - title: { en: PSNR by number of views (8 MB), zh: 视角数与 PSNR（8 MB）, ja: ビュー数と PSNR（8 MB） }
+    points: [{ x: 0, at: 64, psnr: 44.12 }, { x: 0.292, at: 96, psnr: 45.35 }, { x: 0.5, at: 128, psnr: 45.78 }, { x: 1, at: 256, psnr: 46.44 }]
+source:                     # credit the licence asks for
+  en: "Data: <a href=\"https://doi.org/10.5281/zenodo.14996227\">Motor frame CT scan</a>, Zwanenburg and Warnett, CC BY 4.0. Projections are simulated from the scan."
+  zh: "数据：<a href=\"https://doi.org/10.5281/zenodo.14996227\">Motor frame CT 扫描</a>，Zwanenburg 与 Warnett，CC BY 4.0。投影由该扫描模拟生成。"
+  ja: "データ：<a href=\"https://doi.org/10.5281/zenodo.14996227\">Motor frame の CT スキャン</a>、Zwanenburg・Warnett、CC BY 4.0。投影はこのスキャンからシミュレーションで生成しています。"
+
+text:
+  size: { en: File size, zh: 文件大小, ja: ファイルサイズ }
+  show: { en: Show, zh: 显示, ja: 表示 }
+  octree: { en: Octree, zh: 八叉树, ja: 八分木 }
+  recon: { en: Reconstruction, zh: 重建, ja: 再構成 }
+  slice: { en: Slice, zh: 切片, ja: スライス }
+  ratio: { en: Compression, zh: 压缩比, ja: 圧縮率 }
+  psnr: { en: Volume PSNR, zh: 体积 PSNR, ja: ボリューム PSNR }
+  surface: { en: Mean surface error, zh: 平均表面误差, ja: 平均表面誤差 }
+  voxels: { en: voxels, zh: 体素, ja: ボクセル }
+  leaves: { en: Leaves, zh: 叶节点, ja: 葉ノード }
+  panel_scan: { en: Original CT slice, zh: 原始 CT 切片, ja: 元の CT スライス }
+  panel_recon: { en: Octree reconstruction, zh: 八叉树重建, ja: 八分木による再構成 }
+  constant: { en: constant, zh: 常数, ja: 定数 }
+  trilinear: { en: trilinear, zh: 三线性, ja: 三線形 }
+  step: { en: planar step, zh: 平面阶跃, ja: 平面ステップ }
+  hint: { en: Drawn live in your browser from the reconstruction file. Drag the box to zoom in anywhere., zh: 画面由浏览器从重建文件实时计算。拖动方框，可放大任意位置。, ja: 再構成ファイルからブラウザ上でリアルタイムに描画しています。枠を動かすと、任意の位置を拡大できます。 }
+  loading: { en: Loading…, zh: 载入中…, ja: 読み込み中… }
+  error: { en: The data did not load. Please refresh the page., zh: 数据没有载入，请刷新页面。, ja: データを読み込めませんでした。ページを再読み込みしてください。 }

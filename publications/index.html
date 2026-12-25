@@ -1,0 +1,20 @@
+---
+layout: default
+title: Publications
+nav: publications
+---
+{% for l in site.data.ui.langs -%}
+<div data-lang="{{ l.code }}" lang="{{ l.html }}">
+  <h1 class="page-title">{{ site.data.ui.headings.publications[l.code] }}</h1>
+</div>
+{% endfor %}
+{% for item in site.data.publications %}
+<div id="{{ item.id | default: forloop.index }}" class="work-anchor">
+  {% assign n = forloop.index %}
+  {% for l in site.data.ui.langs %}
+  <div data-lang="{{ l.code }}" lang="{{ l.html }}">
+    {% include work.html item=item lang=l.code n=n %}
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}

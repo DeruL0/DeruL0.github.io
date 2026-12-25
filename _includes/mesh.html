@@ -1,0 +1,49 @@
+{%- comment -%} The projection-to-mesh project: a live view of the fit, then its notes. Drawn by static/js/mesh.js. {%- endcomment -%}
+{%- assign m = site.data.mesh -%}
+{%- assign t = m.text -%}
+<article class="work work--wide">
+  {%- for l in site.data.ui.langs %}
+  <div data-lang="{{ l.code }}" lang="{{ l.html }}">{% include work-head.html item=include.item lang=l.code n=include.n %}</div>
+  {%- endfor %}
+
+  <div class="board" id="mesh-board">
+    <div class="board__stage board__stage--turn" role="group" aria-labelledby="mesh-stage">
+      <span class="sr-only" id="mesh-stage">{% include t.html v=t.stage %}</span>
+      <img src="/static/mesh/main.webp" alt="" width="1455" height="1040" loading="lazy">
+      <canvas data-draw="main"></canvas>
+      <button type="button" class="btn btn--solid board__start">{% include t.html v=t.start %}</button>
+    </div>
+
+    <div class="board__side">
+      <div class="board__slice">
+        <label for="mesh-step">{% include t.html v=t.step %}</label> <output data-is="step">0 / {{ m.first.steps }}</output>
+        <input id="mesh-step" type="range" min="0" max="1" step="any" value="0" autocomplete="off" disabled>
+      </div>
+      <dl class="board__stats">
+        <div><dt>{% include t.html v=t.error_now %}</dt><dd data-is="error">{{ m.first.error }}%</dd></div>
+        <div><dt>{% include t.html v=t.faces %}</dt><dd data-is="faces">{{ m.first.faces }}</dd></div>
+      </dl>
+      <button type="button" class="btn board__again" hidden>{% include t.html v=t.again %}</button>
+      <p class="board__status" role="status"><span data-when="loading">{% include t.html v=t.loading %}</span><span data-when="error">{% include t.html v=t.error %}</span></p>
+    </div>
+
+    {%- assign panels = "scan,mesh,diff" | split: "," %}
+    {%- for name in panels %}
+    {%- assign label = "panel_" | append: name %}
+    <figure>
+      <div class="board__panel"><img src="/static/mesh/{{ name }}.webp" alt="" width="540" height="540" loading="lazy"><canvas data-draw="{{ name }}"></canvas></div>
+      <figcaption>{% include t.html v=t[label] %}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  <p class="board__hint">{% include t.html v=t.hint %}</p>
+
+  {%- for l in site.data.ui.langs %}
+  <ul class="points" data-lang="{{ l.code }}" lang="{{ l.html }}">
+    {%- for p in include.item.bullets[l.code] %}
+    <li>{{ p }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</article>
+<script src="/static/js/mesh.js" defer></script>

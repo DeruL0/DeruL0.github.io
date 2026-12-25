@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="post">
+  <a class="back" href="/blog/">{% include t.html v=site.data.ui.back %}</a>
+  <h1 class="page-title">{{ page.title | escape }}</h1>
+  <p class="post__date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time></p>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
+<script src="/static/js/post.js" defer></script>

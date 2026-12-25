@@ -1,10 +1,11 @@
-# GitHub Pages builds the site with Jekyll. index.html has no front matter, so it is copied unchanged.
+# GitHub Pages builds the site with Jekyll; pages and posts go through _layouts/.
 permalink: /blog/:title/
 timezone: Asia/Tokyo
-exclude: [README.md]
+exclude: [README.md, tools]
 defaults:
   - scope:
       path: ""
       type: posts
     values:
-      layout: blog
+      layout: post
+      nav: blog

@@ -1,0 +1,4 @@
+{%- comment -%} A short UI string in every language; CSS shows the visitor's one. Plain strings pass through. {%- endcomment -%}
+{%- if include.v.en -%}
+{%- for l in site.data.ui.langs -%}<span data-lang="{{ l.code }}" lang="{{ l.html }}">{{ include.v[l.code] }}</span>{%- endfor -%}
+{%- else -%}{{ include.v }}{%- endif -%}

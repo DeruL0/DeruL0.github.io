@@ -1,0 +1,36 @@
+---
+layout: default
+title: Experience
+nav: experience
+---
+{%- assign ui = site.data.ui -%}
+{%- assign exp = site.data.experience -%}
+{% for l in ui.langs -%}
+<div data-lang="{{ l.code }}" lang="{{ l.html }}">
+  <header class="page-head">
+    <h1 class="page-title">{{ ui.headings.experience[l.code] }}</h1>
+    <a href="/static/file/Shuyang_Zhu_CV.pdf" target="_blank" rel="noopener noreferrer">{{ ui.cv[l.code] }}</a>
+  </header>
+
+  <h2 class="section-title">{{ ui.headings.work[l.code] }}</h2>
+  <ol class="entries">
+    {%- for e in exp.work %}{% include entry.html entry=e lang=l.code %}{% endfor %}
+  </ol>
+
+  <h2 class="section-title">{{ ui.headings.education[l.code] }}</h2>
+  <ol class="entries">
+    {%- for e in exp.education %}{% include entry.html entry=e lang=l.code %}{% endfor %}
+  </ol>
+
+  <h2 class="section-title">{{ ui.headings.awards[l.code] }}</h2>
+  <ol class="entries">
+    {%- for e in exp.awards %}{% include entry.html entry=e lang=l.code %}{% endfor %}
+  </ol>
+
+  <p class="logos">
+    {%- for g in exp.logos %}
+    <img src="{{ g.image }}" alt="{{ g.alt[l.code] | default: g.alt }}" loading="lazy">
+    {%- endfor %}
+  </p>
+</div>
+{% endfor %}

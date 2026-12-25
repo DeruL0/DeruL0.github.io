@@ -1,0 +1,27 @@
+---
+layout: default
+title: Projects
+nav: projects
+---
+{% for l in site.data.ui.langs -%}
+<div data-lang="{{ l.code }}" lang="{{ l.html }}">
+  <h1 class="page-title">{{ site.data.ui.headings.projects[l.code] }}</h1>
+</div>
+{% endfor %}
+{% for item in site.data.projects.items %}
+<div id="{{ item.id | default: forloop.index }}" class="work-anchor">
+  {% assign n = forloop.index %}
+  {% if item.viewer == "octree" %}{% include octree.html item=item n=n %}{% elsif item.viewer == "mesh" %}{% include mesh.html item=item n=n %}{% else %}
+  {% for l in site.data.ui.langs %}
+  <div data-lang="{{ l.code }}" lang="{{ l.html }}">
+    {% include work.html item=item lang=l.code n=n %}
+  </div>
+  {% endfor %}
+  {% endif %}
+</div>
+{% endfor %}
+{% for l in site.data.ui.langs %}
+<div data-lang="{{ l.code }}" lang="{{ l.html }}">
+  <p class="note">{{ site.data.projects.coursework[l.code] }}</p>
+</div>
+{% endfor %}

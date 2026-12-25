@@ -1,14 +1,16 @@
 ---
-layout: blog
+layout: default
 title: Blog
+nav: blog
 ---
-<h1 data-en="Blog" data-zh="博客" data-ja="ブログ">Blog</h1>
+<h1 class="page-title">{% include t.html v=site.data.ui.headings.blog %}</h1>
 {% if site.posts.size > 0 %}
-<ul class="date-list">
-  {% for post in site.posts %}
-  <li><div class="experience-entry"><span class="experience-date">{{ post.date | date: "%Y-%m-%d" }}</span><div class="experience-body"><a href="{{ post.url }}">{{ post.title }}</a></div></div></li>
-  {% endfor %}
+<ul class="posts">
+  {%- for post in site.posts %}
+  <li><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time><div><a href="{{ post.url }}" lang="{{ post.lang | default: 'en' }}">{{ post.title | escape }}</a> <span class="tag">{{ post.lang | default: "en" }}</span>
+    <p class="summary">{{ post.description | default: post.excerpt | strip_html | truncate: 140 | escape }}</p></div></li>
+  {%- endfor %}
 </ul>
 {% else %}
-<p data-en="No posts yet." data-zh="还没有文章。" data-ja="まだ記事はありません。">No posts yet.</p>
+<p class="muted">{% include t.html v=site.data.ui.blog_empty %}</p>
 {% endif %}

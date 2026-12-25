@@ -1,0 +1,18 @@
+# The mesh view on /projects/ (_includes/mesh.html): the Rocker Arm fitted from a ball, a run made for this page
+# with the settings of the projection-to-mesh project.
+# The page shows its first step until Start is pressed; `first` holds that step's numbers, the rest are in static/mesh/rocker.bin.gz
+# (written by tools/export_mesh.py).
+first: { steps: 1600, error: "19.64", faces: "710" }
+text:
+  start: { en: Start optimizing, zh: 开始优化, ja: 最適化を開始 }
+  again: { en: Replay, zh: 重新播放, ja: もう一度再生 }
+  step: { en: Step, zh: 优化步数, ja: 最適化ステップ }
+  error_now: { en: Surface error, zh: 表面误差, ja: 表面誤差 }
+  faces: { en: Triangles, zh: 三角面, ja: 三角形 }
+  panel_scan: { en: Input X-ray projection, zh: 输入的 X 射线投影, ja: 入力 X 線投影 }
+  panel_mesh: { en: Projection of the mesh, zh: 当前网格的投影, ja: 現在のメッシュの投影 }
+  panel_diff: { en: Difference (5×), zh: 两者的差异（放大 5 倍）, ja: 両者の差（5 倍に強調） }
+  hint: { en: "A recorded fit: from a ball to the Rocker Arm. Once started, drag to rotate; the projections below follow. Surface error is relative to the bounding-box diagonal.", zh: 回放一次真实的优化过程：从一个球到 Rocker Arm。开始后可拖动旋转，下方投影随角度变化。表面误差以包围盒对角线为基准。, ja: 球から Rocker Arm になるまでの、実際の最適化過程を再生します。開始後はドラッグで回転でき、下の投影も角度に合わせて変わります。表面誤差はバウンディングボックス対角線に対する割合です。 }
+  stage: { en: "3D mesh; arrow keys rotate it", zh: 三维网格，可用方向键旋转, ja: 3D メッシュ。矢印キーで回転 }
+  loading: { en: Loading…, zh: 载入中…, ja: 読み込み中… }
+  error: { en: The 3D view could not start in this browser., zh: 三维视图没能在这个浏览器中打开。, ja: このブラウザでは 3D 表示を開始できませんでした。 }

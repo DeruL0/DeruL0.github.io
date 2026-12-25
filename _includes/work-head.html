@@ -1,0 +1,12 @@
+{%- comment -%} Title and meta line of a publication or project. {%- endcomment -%}
+{%- assign i = include.item -%}
+{%- assign lang = include.lang -%}
+{%- assign title = i.title[lang] | default: i.title -%}
+<h2 class="work__title">{% if i.url %}<a href="{{ i.url }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</h2>
+<p class="work__meta">
+  {%- if include.n %}<span class="index">{% if include.n < 10 %}0{% endif %}{{ include.n }}</span>{% endif -%}
+  {%- if i.venue %}<span class="tag">{{ i.venue[lang] | default: i.venue }}</span>{% endif -%}
+  {%- if i.status %}<span class="tag">{{ i.status[lang] | default: i.status }}</span>{% endif -%}
+  {%- if i.subtitle %}<span>{{ i.subtitle[lang] | default: i.subtitle }}</span>{% endif -%}
+  {%- if i.authors %}<span>{{ i.authors }}</span>{% endif -%}
+</p>

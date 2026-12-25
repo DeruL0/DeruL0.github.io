@@ -1,0 +1,49 @@
+# Interface text. Content (papers, projects, experience) lives in the other _data files.
+langs:
+  - { code: en, html: en, name: EN }
+  - { code: zh, html: zh-CN, name: 中文 }
+  - { code: ja, html: ja, name: 日本語 }
+
+brand: { en: Shuyang Zhu, zh: 朱舒阳, ja: 朱舒阳 }
+
+nav:
+  - { key: home, url: /, label: { en: Home, zh: 首页, ja: ホーム } }
+  - { key: publications, url: /publications/, label: { en: Publications, zh: 论文, ja: 論文 } }
+  - { key: projects, url: /projects/, label: { en: Projects, zh: 项目, ja: プロジェクト } }
+  - { key: experience, url: /experience/, label: { en: Experience, zh: 经历, ja: 経歴 } }
+  - { key: blog, url: /blog/, label: { en: Blog, zh: 博客, ja: ブログ } }
+
+headings:
+  publications: { en: Publications, zh: 论文发表, ja: 発表 }
+  projects: { en: Projects, zh: 项目经历, ja: プロジェクト }
+  experience: { en: Experience, zh: 经历, ja: 経歴 }
+  work: { en: Work Experience, zh: 工作经历, ja: 職歴 }
+  education: { en: Education, zh: 教育经历, ja: 学歴 }
+  awards: { en: Awards, zh: 荣誉奖项, ja: 受賞歴 }
+  blog: { en: Blog, zh: 博客, ja: ブログ }
+
+cv: { en: View CV, zh: CV, ja: CV }
+contact: { en: Contact, zh: 联系我, ja: お問い合わせ }
+
+home:
+  focus: { en: Research Focus, zh: 研究方向, ja: 研究テーマ }
+  all_projects: { en: All projects →, zh: 全部项目 →, ja: すべてのプロジェクト → }
+  writing: { en: Writing, zh: 最近文章, ja: 最近の記事 }
+  all_posts: { en: All posts →, zh: 全部文章 →, ja: すべての記事 → }
+
+sweep:
+  xray: { en: X-ray projection, zh: X 射线投影, ja: X 線投影 }
+  mesh: { en: Surface mesh, zh: 表面网格, ja: 表面メッシュ }
+
+# Between company and role, and after the role
+punct:
+  en: [", ", "."]
+  zh: ["，", "。"]
+  ja: ["、", "。"]
+
+blog_empty: { en: No posts yet., zh: 还没有文章。, ja: まだ記事はありません。 }
+
+email: { en: Email, zh: 邮箱, ja: メール }
+details: { en: View details, zh: 查看详情, ja: 詳細を見る }
+back: { en: ← All posts, zh: ← 全部文章, ja: ← 記事一覧 }
+close: { en: Close, zh: 关闭, ja: 閉じる }

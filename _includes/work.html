@@ -1,0 +1,16 @@
+{%- comment -%} One publication or project. Fields may be plain or { en, zh, ja }. {%- endcomment -%}
+{%- assign i = include.item -%}
+{%- assign lang = include.lang -%}
+{%- assign alt = i.alt[lang] | default: i.alt -%}
+{%- assign points = i.bullets[lang] | default: i.bullets -%}
+<article class="work" data-reveal>
+  <a href="{{ i.image }}" data-zoom><img class="work__image" src="{{ i.image }}" alt="{{ alt }}" loading="lazy"></a>
+  <div>
+    {% include work-head.html item=i lang=lang n=include.n %}
+    <ul class="points">
+      {%- for p in points %}
+      <li>{{ p }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</article>

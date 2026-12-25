@@ -1,0 +1,136 @@
+items:
+  - title:
+      en: Adaptive Octree CT Reconstruction from Sparse Projections
+      zh: 基于自适应八叉树的稀疏视角 CT 重建
+      ja: 適応八分木による疎投影 CT 再構成
+    url: https://github.com/DeruL0/adaptive-ct-framework
+    subtitle:
+      en: Compact Projection-Domain Volume Representation
+      zh: 紧凑的投影域体数据表示
+      ja: コンパクトな投影領域ボリューム表現
+    id: octree-ct
+    summary:
+      en: Reconstructing an industrial CT scan directly from X-ray projections. The <strong>8 MB</strong> octree reaches <strong>46.4 dB</strong> PSNR with a mean surface error of <strong>0.026 voxels</strong>.
+      zh: 从 X 射线投影直接重建工业 CT 体数据。八叉树仅占 <strong>8 MB</strong>，峰值信噪比为 <strong>46.4 dB</strong>，平均表面误差为 <strong>0.026 个体素</strong>。
+      ja: X 線投影から工業用 CT データを直接再構成します。<strong>8 MB</strong> の八分木で PSNR <strong>46.4 dB</strong>、平均表面誤差 <strong>0.026 ボクセル</strong>を達成しました。
+    viewer: octree
+    bullets:
+      en:
+        - A pipeline that reconstructs CT volumes directly from X-ray projections into a compact adaptive octree, for storing and analyzing large industrial CT scans.
+        - "Focuses on sharp material interfaces, thin gaps and accurate surface extraction under a fixed byte budget and sparse views: at 8 MB (<strong>399× smaller</strong> than the 3.15 GB voxel volume) it reaches <strong>46.4 dB</strong> volume PSNR and <strong>0.026-voxel</strong> mean surface error, and still <strong>44.1 dB</strong> when training views drop from 256 to 64."
+        - Uses typed octree leaves (constant, trilinear, planar step) with exact CUDA ray integration, held-out-view refinement decisions and an edge-preserving regularizer; one run takes <strong>about 9 minutes</strong> on a laptop GPU.
+      zh:
+        - 直接从 X 射线投影重建出紧凑的自适应八叉树体数据，用于大规模工业 CT 数据的存储与分析。
+        - 在固定存储预算和稀疏视角下，重点保证材料界面清晰、细缝不丢失、表面提取准确。 <ul> <li>8 MB 存储（约为 3.15 GB 原始体素数据的 <strong>1/399</strong>）下，体积 PSNR 达 <strong>46.4 dB</strong>，平均表面误差 <strong>0.026 体素</strong>。</li> <li>训练视角从 256 减到 64，PSNR 仍有 <strong>44.1 dB</strong>。</li> </ul>
+        - 八叉树叶节点支持常数、三线性、平面阶跃三种类型，配合精确的 CUDA 射线积分、基于留出视角的细分决策和保边正则。笔记本 GPU 上单次训练<strong>约 9 分钟</strong>。
+      ja:
+        - X 線投影から CT ボリュームを直接コンパクトな適応八分木として再構成し、大規模な産業用 CT データの保存と解析に用いるパイプラインです。
+        - 材料界面の鮮明さ、細い隙間、正確な表面抽出に重点を置き、固定バイト予算と疎ビューに対応します。8 MB（3.15 GB のボクセルボリュームの <strong>1/399</strong>）でボリューム PSNR <strong>46.4 dB</strong>、平均表面誤差 <strong>0.026 ボクセル</strong>を達成し、学習ビューを 256 から 64 に減らしても <strong>44.1 dB</strong> を保ちます。
+        - 定数・三線形・平面ステップの 3 種類の葉、厳密な CUDA レイ積分、保留ビューに基づく細分化の判定、エッジ保存正則化を組み合わせ、ノート PC の GPU で 1 回の学習は<strong>約 9 分</strong>です。
+  - title:
+      en: X-ray Projection-to-Mesh
+      zh: X 射线投影到表面网格
+      ja: X 線投影から表面メッシュへ
+    status:
+      en: Ongoing
+      zh: 进行中
+      ja: 進行中
+    subtitle:
+      en: Topology-Adaptive Surface Reconstruction
+      zh: 拓扑自适应表面重建
+      ja: トポロジー適応型表面再構成
+    id: projection-to-mesh
+    summary:
+      en: Watertight surface meshes directly from X-ray projections, without reconstructing a volume first. Surface error is about <strong>0.1–0.15%</strong> of the bounding-box diagonal, and each shape fits in <strong>under a minute</strong>.
+      zh: 跳过体数据重建，直接从 X 射线投影优化出水密的表面网格。表面误差约为包围盒对角线的 <strong>0.1%～0.15%</strong>，单个形状拟合<strong>不到 1 分钟</strong>。
+      ja: ボリュームを先に再構成することなく、X 線投影から直接、水密な表面メッシュを生成します。表面誤差はバウンディングボックス対角線の約 <strong>0.1～0.15%</strong>、各形状のフィッティングは <strong>1 分未満</strong>です。
+    viewer: mesh
+    bullets:
+      en:
+        - A pipeline that generates watertight surface meshes directly from X-ray projections, without reconstructing a volume first.
+        - "Topology can change during optimization: the mesh can split into several parts, grow through-holes, or open internal cavities, without knowing the object’s topology in advance."
+        - Recovers the correct topology on all six benchmark shapes. Surface error is about <strong>0.1–0.15%</strong> of the bounding-box diagonal, and each shape fits in <strong>under a minute</strong> with native CUDA acceleration.
+      zh:
+        - 跳过体数据重建，直接从 X 射线投影优化出水密的表面网格。
+        - 优化过程中拓扑可以自动变化，比如分裂成多个部件、生成通孔或内部空腔，不需要预先知道物体的拓扑。
+        - 六个基准形状的拓扑都被正确恢复。表面误差约为包围盒对角线的 <strong>0.1%～0.15%</strong>，基于原生 CUDA 实现，单个形状拟合<strong>不到 1 分钟</strong>。
+      ja:
+        - ボリュームを先に再構成することなく、X 線投影から直接、水密な表面メッシュを生成するパイプラインです。
+        - 最適化中にトポロジーを変更でき、メッシュが複数の部分に分かれたり、貫通穴や内部空洞が形成されたりします。物体のトポロジーを事前に知る必要はありません。
+        - 6 つのベンチマーク形状すべてで正しいトポロジーを復元しました。表面誤差はバウンディングボックス対角線の約 <strong>0.1～0.15%</strong>で、ネイティブ CUDA により各形状を <strong>1 分未満</strong>でフィッティングできます。
+  - title:
+      en: CT Simulation Software
+      zh: CT 模拟软件
+      ja: CT シミュレーションソフトウェア
+    url: https://github.com/DeruL0/CT-Simulation
+    subtitle:
+      en: High-Accuracy and Customizable CT Simulation
+      zh: 高精度、可定制的 CT 仿真
+      ja: 高精度・カスタマイズ可能な CT シミュレーション
+    image: /static/picture/project2.png
+    alt:
+      en: CT Simulation Software screenshot
+      zh: CT 模拟软件截图
+      ja: CT シミュレーションソフトのスクリーンショット
+    bullets:
+      en:
+        - Built software to simulate CT scans from 3D models with physical accuracy.
+        - Included lattice generation, defect injection, physics-based compression simulation using FEM, and GPU dynamic batching for large-volume processing.
+      zh:
+        - 开发了一套从三维模型出发、按物理规律模拟 CT 扫描的软件。
+        - 支持晶格结构生成、缺陷注入和基于有限元（FEM）的压缩仿真，并用 GPU 动态批处理处理大体积数据。
+      ja:
+        - 3D モデルから物理的精度で CT スキャンをシミュレートするソフトウェアを開発。
+        - 格子構造生成、欠陥注入、FEM を用いた物理ベースの圧縮シミュレーション、大規模ボリューム向けの GPU 動的バッチ処理を含みます。
+  - title:
+      en: Porous CT Processor
+      zh: 多孔介质 CT 处理器
+      ja: 多孔質 CT プロセッサ
+    url: https://github.com/DeruL0/Porous-CT-Processor
+    subtitle:
+      en: Pore Network Modeling + 4D CT Analysis
+      zh: 孔隙网络建模与 4D CT 分析
+      ja: 孔隙ネットワークモデリング + 4D CT 解析
+    image: /static/picture/project1.png
+    alt:
+      en: Porous CT Analysis Suite screenshot
+      zh: 多孔 CT 分析软件截图
+      ja: 多孔質 CT 解析ツールのスクリーンショット
+    bullets:
+      en:
+        - Designed an analysis and visualization suite with GUI for porous CT datasets.
+        - Integrated rendering, pore network modeling (PNM), 4D tracking of pore evolution, and GPU acceleration using CuPy.
+      zh:
+        - 开发了带图形界面的多孔介质 CT 数据分析与可视化工具。
+        - 集成三维渲染、孔隙网络建模（PNM）和孔隙演化的 4D 追踪，并用 CuPy 实现 GPU 加速。
+      ja:
+        - GUI を備えた、多孔質 CT データの解析・可視化スイートを設計。
+        - レンダリング、孔隙ネットワークモデリング（PNM）、孔隙進化の 4D 追跡、CuPy による GPU 高速化を統合しています。
+  - title:
+      en: STL Processor
+      zh: STL 处理工具
+      ja: STL プロセッサ
+    url: https://github.com/DeruL0/STL-Processor
+    subtitle:
+      en: DirectX 12 Mesh Processing & Visualization
+      zh: 基于 DirectX 12 的网格处理与可视化
+      ja: DirectX 12 メッシュ処理・可視化
+    image: /static/picture/project3.png
+    alt:
+      en: STL Processor screenshot
+      zh: STL 处理工具截图
+      ja: STL プロセッサのスクリーンショット
+    bullets:
+      en:
+        - Developed a DirectX 12 application for STL mesh repair and visualization.
+        - Implemented polycube parameterization, hole filling, normal correction, denoising, and smoothing.
+      zh:
+        - 基于 DirectX 12 开发的 STL 网格修复与可视化程序。
+        - 实现了 Polycube 参数化、孔洞修补、法向修正、去噪与平滑。
+      ja:
+        - STL メッシュ修復と可視化のための DirectX 12 アプリケーションを開発。
+        - Polycube パラメータ化、穴埋め、法線補正、ノイズ除去、平滑化を実装。
+coursework:
+  en: <strong>Additional Coursework Projects</strong><br> Implemented single-cycle and five-stage pipeline CPU architectures in <a href="https://github.com/DeruL0/Principles-of-Computer-Organization">Vivado coursework projects</a>. Created <a href="https://github.com/DeruL0/Algorithm_HW_ZSY">Godot visualizations</a> for search, graph, and tree algorithms.
+  zh: <strong>课程项目</strong>：在 Vivado 中<a href="https://github.com/DeruL0/Principles-of-Computer-Organization">实现单周期与五级流水线 CPU</a>；用 Godot 制作搜索、图与树算法的<a href="https://github.com/DeruL0/Algorithm_HW_ZSY">可视化演示</a>。
+  ja: <strong>授業関連プロジェクト</strong><br> <a href="https://github.com/DeruL0/Principles-of-Computer-Organization">Vivado ハードウェア設計プロジェクト</a>で単一サイクルと 5 段パイプライン CPU アーキテクチャを実装。 検索、グラフ、木アルゴリズムの <a href="https://github.com/DeruL0/Algorithm_HW_ZSY">Godot 可視化</a>を作成。

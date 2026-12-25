@@ -1,0 +1,16 @@
+# Home page text, one field per block of the page. HTML allowed. A language may leave a field out.
+affiliation:
+  en: Nuclear Engineering and Management, University of Tokyo · Tokyo, Japan
+  zh: 东京大学 原子力国际专攻 · 东京，日本
+  ja: 東京大学 原子力国際専攻 · 東京、日本
+
+# Beside the name at the top
+lead:
+  en: I study 3D reconstruction and compact representations for industrial CT at the <a href="http://www.n.t.u-tokyo.ac.jp/?lang=en">University of Tokyo</a>, supervised by <a href="https://researchmap.jp/yukie/">Prof. Yukie Nagai</a>.
+  zh: 我在<a href="http://www.n.t.u-tokyo.ac.jp/?lang=en">东京大学</a>工学系研究科攻读硕士学位。在<a href="https://researchmap.jp/yukie/">长井超慧准教授</a>的指导下，研究工业 CT 数据的三维重建与高效表示。
+  ja: <a href="http://www.n.t.u-tokyo.ac.jp/">東京大学</a>の大学院生として、<a href="https://researchmap.jp/yukie/">長井超慧准教授</a>の指導のもと、工業用 CT データの 3D 再構成と効率的な表現を研究しています。
+
+focus:
+  en: [3D Vision, Computer Graphics, Neural Rendering, GPU Computing]
+  zh: [三维视觉, 计算机图形学, 神经渲染, GPU 加速计算]
+  ja: [3D ビジョン, コンピュータグラフィックス, ニューラルレンダリング, GPU コンピューティング]

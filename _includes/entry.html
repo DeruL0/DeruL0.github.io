@@ -1,0 +1,19 @@
+{%- comment -%} One dated line on the experience page: work (role + points) or education / awards (text). {%- endcomment -%}
+{%- assign e = include.entry -%}
+{%- assign lang = include.lang -%}
+{%- assign points = e.bullets[lang] | default: e.bullets -%}
+<li class="entry" data-reveal>
+  <span class="entry__date">{{ e.date[lang] | default: e.date }}</span>
+  <div>
+    {%- if e.role %}
+    <p class="entry__role"><strong>{{ e.company[lang] | default: e.company }}</strong>{{ site.data.ui.punct[lang][0] }}{{ e.role[lang] }}{{ site.data.ui.punct[lang][1] }}</p>
+    <ul class="points">
+      {%- for p in points %}
+      <li>{{ p }}</li>
+      {%- endfor %}
+    </ul>
+    {%- else %}
+    {{ e.text[lang] | default: e.text }}
+    {%- endif %}
+  </div>
+</li>

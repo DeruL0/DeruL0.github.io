@@ -1,0 +1,14 @@
+{%- comment -%} A featured paper or project on the home page. `cover` is a crop without small print; clicking it opens the full figure. {%- endcomment -%}
+{%- assign i = include.item -%}
+{%- assign lang = include.lang -%}
+{%- assign title = i.title[lang] | default: i.title -%}
+{%- assign tag = i.venue | default: i.status -%}
+{%- assign points = i.bullets[lang] | default: i.bullets -%}
+<li class="feature" data-reveal>
+  <a class="feature__media" href="{{ i.image }}" data-zoom><img src="{{ i.cover | default: i.image }}" alt="{{ i.alt[lang] | default: i.alt }}" loading="lazy"></a>
+  <div class="feature__head">
+    <h3 class="feature__title"><a href="{{ include.href }}#{{ i.id }}">{{ title }}</a></h3>
+    <span class="tag">{{ tag[lang] | default: tag }}</span>
+  </div>
+  <p class="feature__desc">{{ i.summary[lang] | default: points.first }}</p>
+</li>

@@ -1,0 +1,156 @@
+# result: one-line version of each job; not shown at present
+work:
+  - date:
+      en: 2026.08 – Present
+      zh: 2026.08 – 至今
+      ja: 2026.08 – 現在
+    company:
+      en: "Tencent"
+      zh: "腾讯"
+      ja: "テンセント"
+    role:
+      en: "Game Research &amp; Development Intern, Engine Research"
+      zh: "Game Research &amp; Development Intern, Engine Research"
+      ja: "Game Research &amp; Development Intern, Engine Research"
+    result:
+      en: "Real-time volumetric smoke in UE5 with 4D Gaussian Splatting: about 1.5 ms full-screen at 2K."
+      zh: "用 4DGS 在 UE5 中实时渲染体积烟雾，2K 全屏约 1.5 ms。"
+      ja: "4DGS による UE5 向け体積煙のリアルタイム描画。2K 全画面で約 1.5 ms。"
+    bullets:
+      en:
+        - <strong>Led the development of a 4D Gaussian Splatting (4DGS)-based volumetric smoke rendering solution for UE5.</strong> Owned the full process from technical research and rendering architecture design to core implementation and performance optimization, building a new real-time volumetric rendering pipeline that supports global illumination and shadow casting and matches the look of the original VDB / Niagara data.
+        - <strong>Achieved high-performance real-time rendering of about 100K Gaussian primitives.</strong> Optimized GPU compute, data representation and rendering cost, reaching about 55 MB of GPU memory per Actor and about 1.5 ms for full-screen smoke at 2K resolution.
+      zh:
+        - <strong>主导基于 4D Gaussian Splatting（4DGS）的 UE5 体积烟雾渲染方案研发。</strong>负责从技术调研、渲染架构设计到核心实现及性能优化的完整流程，构建新的实时体积渲染管线，支持全局光照与阴影投射，并实现与原始 VDB / Niagara 数据一致的视觉表现。
+        - <strong>实现十万量级高斯基元的高性能实时渲染。</strong>针对 GPU 计算、数据表示及渲染开销开展优化，单个 Actor 显存占用约 55 MB，在 2K 分辨率下实现全屏烟雾约 1.5 ms 的渲染耗时。
+      ja:
+        - <strong>4D Gaussian Splatting（4DGS）に基づく UE5 向け体積煙レンダリング手法の研究開発を主導。</strong>技術調査、レンダリングアーキテクチャ設計からコア実装、性能最適化までを一貫して担当し、グローバルイルミネーションと影の投影に対応した新しいリアルタイム体積レンダリングパイプラインを構築。元の VDB / Niagara データと一致する見た目を実現。
+        - <strong>10 万オーダーのガウシアンプリミティブを高性能にリアルタイム描画。</strong>GPU 計算、データ表現、描画コストを最適化し、1 アクターあたりの GPU メモリ使用量は約 55 MB、2K 解像度での全画面の煙の描画は約 1.5 ms。
+  - date: "2026.07"
+    company:
+      en: "Polyphony Digital"
+      zh: "Polyphony Digital"
+      ja: "ポリフォニー・デジタル"
+    role:
+      en: "Engineer Intern"
+      zh: "Engineer Intern"
+      ja: "エンジニア（インターン）"
+    result:
+      en: "Interactive 3DGS segmentation tool that extracts objects within seconds through point selection."
+      zh: "3DGS 交互式分割工具，点选后数秒内提取出物体。"
+      ja: "クリック操作により、3DGS アセットから物体を数秒で抽出する対話型ツール。"
+    bullets:
+      en:
+        - <strong>Independently developed an interactive 3DGS segmentation tool based on FlashSplat.</strong> Handled algorithm research, solution design, core implementation and validation; without pre-baked segmentation attributes, the tool extracts object-level segments from trained 3DGS assets within seconds through interactive point selection.
+        - <strong>Designed and implemented object size calibration for the PS5 platform.</strong> From a reference segment and its real length specified in a 2D view, designed the scale-solving and model-scaling flow that maps in-game 3D objects to real physical dimensions, and implemented and validated it on a PS5 development kit.
+      zh:
+        - <strong>独立负责基于 FlashSplat 的 3DGS 交互式分割工具研发。</strong>完成算法调研、方案设计、核心实现与功能验证，无需预烘焙分割属性，即可通过交互式点选，在数秒内从训练完成的 3DGS 资产中提取物体级分割结果。
+        - <strong>负责 PS5 平台物体尺寸标定功能的设计与实现。</strong>基于用户在 2D 视图中指定的参考线段及真实长度，设计尺度解算与模型缩放流程，实现游戏内三维物体与真实物理尺寸的对应，并在 PS5 开发机上完成实现与验证。
+      ja:
+        - <strong>FlashSplat ベースの 3DGS インタラクティブセグメンテーションツールの開発を単独で担当。</strong>アルゴリズム調査、方式設計、コア実装、機能検証までを行い、セグメンテーション属性の事前ベイクなしで、クリック操作により学習済み 3DGS アセットから物体単位のセグメントを数秒で抽出。
+        - <strong>PS5 向けオブジェクトサイズキャリブレーション機能を設計・実装。</strong>2D ビュー上で指定された参照線分と実寸をもとに、スケール算出とモデルの拡縮処理を設計し、ゲーム内 3D オブジェクトを実際の物理サイズに対応させた。PS5 開発機上で実装・検証まで完了。
+  - date:
+      en: 2026.05 – Present
+      zh: 2026.05 – 至今
+      ja: 2026.05 – 現在
+    company:
+      en: "Synesthesias"
+      zh: "Synesthesias"
+      ja: "シナスタジア"
+    role:
+      en: "Technical Development Intern"
+      zh: "技术开发实习生"
+      ja: "技術開発インターン"
+    result:
+      en: "Wall inclination measured from 3D point clouds with millimeter-level accuracy."
+      zh: "从三维点云测量墙面倾斜，精度达毫米级。"
+      ja: "3 次元点群から壁面の傾斜をミリ単位の精度で計測。"
+    bullets:
+      en:
+        - <strong>Led end-to-end development of a 3D point-cloud wall inclination measurement algorithm.</strong> Owned algorithm design, implementation, optimization and accuracy validation. Combined SVD plane fitting, depth layering and connected-component analysis to extract the main wall surface from point clouds with vegetation occlusion and protrusions, and used robust regression to measure inclination with millimeter-level accuracy.
+        - <strong>Developing features for CityVision, a 3D urban landscape design tool.</strong> Built on Unity and PLATEAU 3D city models; responsible for requirements analysis, interaction design, geometric computation, implementation and testing of features such as interactive area measurement.
+      zh:
+        - <strong>主导三维点云墙面倾斜测量算法的端到端研发。</strong>负责算法设计、实现、优化及精度验证。结合 SVD 平面拟合、深度分层与连通域分析，解决植被遮挡、墙面凸起等复杂点云条件下的主体墙面提取问题，并通过稳健回归实现毫米级精度的倾斜测量。
+        - <strong>负责 CityVision 三维城市景观设计工具的功能研发。</strong>基于 Unity 与 PLATEAU 3D 城市模型，承担交互式面积测量等功能的需求分析、交互设计、几何计算、程序实现及测试。
+      ja:
+        - <strong>3 次元点群による壁面傾斜計測アルゴリズムの開発をエンドツーエンドで主導。</strong>アルゴリズム設計、実装、最適化、精度検証を担当。SVD 平面フィッティング、深度レイヤリング、連結成分解析を組み合わせ、植生による遮蔽や壁面の突起を含む点群から主壁面を抽出し、ロバスト回帰によりミリ単位の精度で傾斜を計測。
+        - <strong>3D 都市景観設計ツール CityVision の機能開発を担当。</strong>Unity と PLATEAU 3D 都市モデルを基盤に、インタラクティブな面積計測などの機能について要件分析、インタラクション設計、幾何計算、実装、テストを担当。
+  - date: 2026.04 – .05
+    company:
+      en: "Fixstars"
+      zh: "Fixstars"
+      ja: "フィックスターズ"
+    role:
+      en: "Year-round Intern"
+      zh: "通年实习生"
+      ja: "通年インターン"
+    result:
+      en: "Open-Sora 2 peak inference VRAM cut from 39.7 GB to 20.93 GB, enough to run on a single 24 GB GPU."
+      zh: "Open-Sora 2 推理峰值显存从 39.7 GB 降至 20.93 GB，单张 24 GB 显卡即可运行。"
+      ja: "Open-Sora 2 の推論時ピーク VRAM を 39.7 GB から 20.93 GB に削減し、24 GB GPU 1 枚で推論可能に。"
+    bullets:
+      en:
+        - <strong>Led low-VRAM inference optimization for the Open-Sora 2 video generation model.</strong> Owned VRAM bottleneck analysis, optimization design, core implementation and performance validation, combining lazy loading, unified memory and cache residency management to optimize weight loading and GPU memory use.
+        - <strong>Reduced peak inference VRAM from 39.7 GB to 20.93 GB (about 47% lower).</strong> Without model quantization, the model now runs on a single 24 GB GPU, which it previously could not.
+      zh:
+        - <strong>主导 Open-Sora 2 视频生成模型的低显存推理优化。</strong>负责显存瓶颈分析、优化方案设计、核心实现及性能验证，结合延迟加载（Lazy Loading）、统一内存（Unified Memory）与缓存驻留管理，优化模型权重加载及 GPU 显存使用。
+        - <strong>将推理峰值显存从 39.7 GB 降至 20.93 GB，降低约 47%。</strong>在无需模型量化的条件下，使原本无法在 24 GB 显卡上运行的模型实现单卡推理。
+      ja:
+        - <strong>動画生成モデル Open-Sora 2 の省メモリ推論最適化を主導。</strong>VRAM のボトルネック分析、最適化方針の設計、コア実装、性能検証を担当し、遅延ロード（Lazy Loading）、ユニファイドメモリ（Unified Memory）、キャッシュ常駐管理を組み合わせてモデル重みのロードと GPU メモリ使用を最適化。
+        - <strong>推論時のピーク VRAM を 39.7 GB から 20.93 GB へ約 47% 削減。</strong>モデルの量子化なしで、従来は 24 GB GPU 上で動作しなかったモデルを単一 GPU で推論可能にした。
+education:
+  - date:
+      en: 2025.10 – Present
+      zh: 2025.10 – 至今
+      ja: 2025.10 – 現在
+    text:
+      en: M.E. candidate, Nuclear Engineering and Management, the University of Tokyo, Tokyo, Japan.
+      zh: 修士在读，东京大学 工学系研究科 原子力国际专攻（核工程与管理），日本东京。
+      ja: 修士課程、東京大学 大学院工学系研究科 原子力国際専攻、東京、日本。
+  - date: 2024.10 – 2025.03
+    text:
+      en: Special Auditor, Dept. of Electronics and Information Engineering, Hokkaido University, Sapporo, Japan.
+      zh: 特别听讲生（访问学习），北海道大学 工学部 信息电子工学科，日本札幌。
+      ja: 特別聴講学生、北海道大学 工学部 情報エレクトロニクス学科、札幌、日本。
+  - date: 2021.09 – 2025.07
+    text:
+      en: B.E. in Digital Media Technology, Lanzhou University, Lanzhou, China.
+      zh: 工学学士，兰州大学 数字媒体技术专业（新闻与传播学院），中国兰州。
+      ja: 工学学士、蘭州大学 新聞与伝播学院 デジタルメディア技術専攻、蘭州、中国。
+awards:
+  - date: "2025"
+    text:
+      en: The University of Tokyo Fellowship.
+      zh: 东京大学 Fellowship 奖学金。
+      ja: 東京大学フェローシップ（University of Tokyo Fellowship）。
+  - date: "2023"
+    text:
+      en: 9th "Internet+" Innovation and Entrepreneurship Competition, Gansu Province Gold Award.
+      zh: 第九届“互联网+”创新创业大赛 甘肃省金奖。
+      ja: 第 9 回「インターネット+」イノベーション・起業コンテスト 甘粛省金賞。
+  - date: "2022"
+    text:
+      en: 13th BlueBridge Cup, Gansu Province Third Prize.
+      zh: 第十三届蓝桥杯 甘肃省三等奖。
+      ja: 第 13 回ブルーブリッジカップ 甘粛省三等賞。
+  - date: 2022–2024
+    text:
+      en: Lanzhou University Scholarship.
+      zh: 兰州大学奖学金。
+      ja: 蘭州大学奨学金。
+logos:
+  - image: /static/picture/LZU.jpg
+    alt:
+      en: Lanzhou University
+      zh: 兰州大学
+      ja: 蘭州大学
+  - image: /static/picture/Hokudai.jpg
+    alt:
+      en: Hokkaido University
+      zh: 北海道大学
+      ja: 北海道大学
+  - image: /static/picture/Utokyo.jpg
+    alt:
+      en: University of Tokyo
+      zh: 东京大学
+      ja: 東京大学

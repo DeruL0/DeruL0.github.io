@@ -1,0 +1,83 @@
+{%- comment -%} The octree project: a live view of the reconstruction, then its notes. Drawn by static/js/octree.js. {%- endcomment -%}
+{%- assign o = site.data.octree -%}
+{%- assign t = o.text -%}
+{%- assign v = o.view -%}
+<article class="work work--wide">
+  {%- for l in site.data.ui.langs %}
+  <div data-lang="{{ l.code }}" lang="{{ l.html }}">{% include work-head.html item=include.item lang=l.code n=include.n %}</div>
+  {%- endfor %}
+
+  <div class="board" id="octree-board" data-state="loading" data-y0="{{ v.y0 }}" data-x0="{{ v.x0 }}" data-dy="{{ v.dy }}" data-dx="{{ v.dx }}" data-zoom="{{ v.zoom }}" data-y="{{ v.y }}" data-x="{{ v.x }}">
+    <div class="board__stage">
+      <img src="/static/octree/poster.webp" alt="" width="1455" height="1040" loading="lazy">
+      <canvas data-draw="main"></canvas>
+      <button type="button" class="board__box" aria-labelledby="octree-hint"></button>
+    </div>
+
+    <div class="board__side">
+      <fieldset class="board__pick">
+        <legend>{% include t.html v=t.size %}</legend>
+        {%- for r in o.runs %}
+        <label><input type="radio" name="octree-run" value="{{ r.file }}" autocomplete="off"{% if forloop.first %} checked{% endif %}><span>{{ r.name }}</span></label>
+        {%- endfor %}
+      </fieldset>
+      <fieldset class="board__pick">
+        <legend>{% include t.html v=t.show %}</legend>
+        <label><input type="radio" name="octree-show" value="cells" autocomplete="off" checked><span>{% include t.html v=t.octree %}</span></label>
+        <label><input type="radio" name="octree-show" value="recon" autocomplete="off"><span>{% include t.html v=t.recon %}</span></label>
+      </fieldset>
+      <label class="board__slice">
+        <span>{% include t.html v=t.slice %}</span> <output>{{ o.slices.start }}</output> / {{ o.slices.of }}
+        <input type="range" min="{{ o.slices.min }}" max="{{ o.slices.max }}" step="{{ o.slices.step }}" value="{{ o.slices.start }}" autocomplete="off">
+      </label>
+      {%- for r in o.runs %}
+      <dl class="board__stats" data-run="{{ r.file }}"{% unless forloop.first %} hidden{% endunless %}>
+        <div><dt>{% include t.html v=t.ratio %}</dt><dd>{{ r.ratio }}</dd></div>
+        <div><dt>{% include t.html v=t.psnr %}</dt><dd>{{ r.psnr }} dB</dd></div>
+        <div><dt>{% include t.html v=t.surface %}</dt><dd>{{ r.surface }} {% include t.html v=t.voxels %}</dd></div>
+        <div><dt>{% include t.html v=t.leaves %}</dt><dd>{{ r.leaves }}</dd></div>
+      </dl>
+      {%- endfor %}
+      <p class="board__status" role="status"><span data-when="loading">{% include t.html v=t.loading %}</span><span data-when="error">{% include t.html v=t.error %}</span></p>
+    </div>
+
+    <figure><canvas data-draw="scan"></canvas><figcaption>{% include t.html v=t.panel_scan %}</figcaption></figure>
+    <figure><canvas data-draw="recon"></canvas><figcaption>{% include t.html v=t.panel_recon %}</figcaption></figure>
+    <figure><canvas data-draw="cells"></canvas>
+      <figcaption class="board__key"><span>{% include t.html v=t.constant %}</span><span>{% include t.html v=t.trilinear %}</span><span>{% include t.html v=t.step %}</span></figcaption>
+    </figure>
+  </div>
+  <p class="board__hint" id="octree-hint">{% include t.html v=t.hint %}</p>
+  <p class="board__hint board__source">{% include t.html v=o.source %}</p>
+
+  <div class="board-notes">
+    <div>
+      {%- for l in site.data.ui.langs %}
+      <ul class="points" data-lang="{{ l.code }}" lang="{{ l.html }}">
+        {%- for p in include.item.bullets[l.code] %}
+        <li>{{ p }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endfor %}
+    </div>
+    {%- comment -%} Both charts share one scale: 28 units per dB, from 46.5 dB down. Every point carries its value, so there is no axis to read. {%- endcomment %}
+    <div>
+      {%- for c in o.charts %}
+      <figure class="chart">
+        <figcaption>{% include t.html v=c.title %}</figcaption>
+        <svg viewBox="0 0 340 112" role="img" aria-label="{% for p in c.points %}{{ p.at }}: {{ p.psnr }} dB{% unless forloop.last %}, {% endunless %}{% endfor %}">
+          <polyline points="{% for p in c.points %}{{ p.x | times: 280 | plus: 30 }},{{ 46.5 | minus: p.psnr | times: 28 | plus: 20 }} {% endfor %}"/>
+          {%- for p in c.points %}
+          {%- assign x = p.x | times: 280 | plus: 30 %}
+          {%- assign y = 46.5 | minus: p.psnr | times: 28 | plus: 20 %}
+          <circle cx="{{ x }}" cy="{{ y }}" r="4"/>
+          <text x="{{ x }}" y="{{ y | minus: 11 }}">{{ p.psnr }}</text>
+          <text class="chart__at" x="{{ x }}" y="108">{{ p.at }}</text>
+          {%- endfor %}
+        </svg>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+</article>
+<script src="/static/js/octree.js" defer></script>
