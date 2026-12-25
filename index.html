@@ -73,11 +73,11 @@ nav: home
       </figcaption>
       {%- endfor %}
     </figure>
-    {%- comment -%} Two registered renders of the same objects; the range input moves the line between them. {%- endcomment %}
+    {%- comment -%} Two registered pictures of the Rocker Arm; the range input moves the line between them. {%- endcomment %}
     <figure class="feature sweep" data-reveal>
       <div class="sweep__stage">
-        <img class="sweep__right" src="/static/picture/hero-xray.webp" alt="" width="2400" height="800" loading="lazy">
-        <img class="sweep__left" src="/static/picture/hero-mesh.webp" alt="" width="2400" height="800" loading="lazy">
+        <img class="sweep__right" src="/static/picture/hero-xray.webp" alt="" width="1078" height="770" loading="lazy">
+        <img class="sweep__left" src="/static/picture/hero-mesh.webp" alt="" width="1078" height="770" loading="lazy">
         <span class="sweep__label" id="sweep-mesh">{% include t.html v=ui.sweep.mesh %}</span>
         <span class="sweep__label" id="sweep-xray">{% include t.html v=ui.sweep.xray %}</span>
         <input type="range" min="0" max="1" step="0.01" value="0.5" autocomplete="off" aria-labelledby="sweep-mesh sweep-xray">

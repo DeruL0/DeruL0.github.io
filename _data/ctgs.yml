@@ -1,17 +1,19 @@
-# The CTGS view on /projects/ (_includes/ctgs.html): the bunny, trained for this page with the project's June 2026 settings
-# (surface spacing 3 voxels, bulk lattice spacing 2 and sigma 1, 250 iterations). Not one of the paper's test objects.
-# psnr: bulk readout inside the material, measured on the file the page loads; size: that file (the 16-bit scan is 27.5 MB).
+# The CTGS view on /projects/ (_includes/ctgs.html): a bunny scanned and trained for this page on 2026-12-25, not one of the paper's test objects.
+# Scan: the Stanford mesh with 340 random pores, projected with the CT framework's physical model (polychromatic, scatter, photon noise;
+# 256 views on a 1024 x 1024 detector) and reconstructed with its FBP; averaged 2 x 2 x 2 before training, as in the paper.
+# Training: the paper's preset clearance_balanced_246 (SAD-GS commit ffd1450), 500 iterations, surface spacing 3 voxels.
+# psnr: whole volume, peak = material minus air, measured on the file the page loads; size: that file.
 # Files come from tools/export_ctgs.py; main, scan, recon and diff.webp are stills of the start position.
 view: { az: 0.55, tilt: 0.3 }
-slices: { start: 101, of: 202 }
-surface: "43,893"
-bulk: "390,053"
-psnr: "29.7"
-size: 0.91 MB
+slices: { start: 158, of: 317 }
+surface: "94,790"
+bulk: "331,254"
+psnr: "27.6"
+size: 4.2 MB
 source:
-  en: "This is a simulated CT scan of the Stanford Bunny (261 × 261 × 202 voxels), trained for this page. For the results in the paper, see <a href=\"/publications/#ctgs\">Publications</a>."
-  zh: "数据是 Stanford Bunny 的模拟 CT 扫描（261 × 261 × 202 体素），专为本页训练；论文中的实验结果见<a href=\"/publications/#ctgs\">论文页</a>。"
-  ja: "Stanford Bunny のシミュレーション CT スキャン（261 × 261 × 202 ボクセル）を使い、このページのために学習しました。論文の実験結果は<a href=\"/publications/#ctgs\">論文ページ</a>をご覧ください。"
+  en: "A simulated scan of the Stanford Bunny with random pores (256 views, 1024 × 1024 detector), made for this page. The reconstructed volume was downsampled 2 × 2 × 2 before training. For the results in the paper, see <a href=\"/publications/#ctgs\">Publications</a>."
+  zh: "数据是为本页制作的模拟扫描：Stanford Bunny 加入随机孔隙，1024 × 1024 探测器，256 个角度。重建出的体数据先做 2 × 2 × 2 降采样，再用于训练。论文中的实验结果见<a href=\"/publications/#ctgs\">论文页</a>。"
+  ja: "このページのために作成したシミュレーションスキャンです。Stanford Bunny にランダムな空隙を加え、1024 × 1024 の検出器で 256 方向から撮影しました。再構成したボリュームは 2 × 2 × 2 にダウンサンプリングしてから学習しています。論文の実験結果は<a href=\"/publications/#ctgs\">論文ページ</a>をご覧ください。"
 text:
   start: { en: Open in 3D, zh: 打开三维视图, ja: 3D で開く }
   show: { en: Gaussians shown, zh: 显示的高斯, ja: 表示するガウス }
@@ -19,7 +21,7 @@ text:
   cut: { en: Cut depth, zh: 剖切深度, ja: 切断の深さ }
   surface: { en: Surface Gaussians, zh: Surface 高斯, ja: Surface ガウス }
   bulk: { en: Bulk Gaussians, zh: Bulk 高斯, ja: Bulk ガウス }
-  psnr: { en: PSNR inside the material, zh: 材料内部 PSNR, ja: 材料内部の PSNR }
+  psnr: { en: Volume PSNR, zh: 体积 PSNR, ja: ボリューム PSNR }
   size: { en: Gaussian file on this page, zh: 本页的高斯文件, ja: このページのガウスファイル }
   panel_scan: { en: Original CT on the cut, zh: 切面上的原始 CT, ja: 切断面の元の CT }
   panel_recon: { en: Density from the Bulk Gaussians, zh: 由 Bulk 高斯算出的密度, ja: Bulk ガウスから求めた密度 }

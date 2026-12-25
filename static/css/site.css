@@ -543,12 +543,6 @@ html[data-show="ja"] [data-lang]:not([data-lang="ja"]) {
   object-fit: cover;
 }
 
-/* The mesh picture has three objects in a row; keep the middle one, which is 0.98 of the height wide */
-.sweep:not(.sweep--octree) img {
-  --edge: calc(50% - 49% / var(--ratio));
-  mask-image: linear-gradient(90deg, #0000 var(--edge), #000 0 calc(100% - var(--edge)), #0000 0);
-}
-
 .sweep__right { clip-path: inset(0 0 0 var(--x)); }
 .sweep__left { clip-path: inset(0 calc(100% - var(--x)) 0 0); }
 

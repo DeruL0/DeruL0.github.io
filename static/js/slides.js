@@ -34,6 +34,9 @@
     row.scrollTo({ left: to * step(), behavior: still.matches ? 'auto' : 'smooth' });
   }));
 
+  // A reload does not slide the row back to the project named in the address
+  const named = slides.findIndex(slide => slide.id === location.hash.slice(1));
+  if (named > 0) { now = named; row.scrollLeft = slides[now].offsetLeft; }
   mark();
   fit();
   const watch = new ResizeObserver(fit);   // language, window width, late images

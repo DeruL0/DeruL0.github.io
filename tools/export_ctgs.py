@@ -2,9 +2,9 @@
 
     python tools/export_ctgs.py SCENE.ply VOLUME.npy
 
-SCENE is a trained CTGS scene, VOLUME the CT volume it was trained on (float32, z y x, 0 to 1).
+SCENE is a trained CTGS scene, VOLUME the CT volume it was trained on (uint16, z y x).
 bunny.bin.gz: uint32 header length, JSON header, then one plane per number, bulk Gaussians first: x, y, z (low bytes, high bytes),
-log sigma x 3, opacity, attenuation, quaternion x 4.  static/js/ctgs.js reads it.  slices.webp: every second slice, 11 per row."""
+log sigma x 3, opacity, attenuation, quaternion x 4.  static/js/ctgs.js reads it.  slices.webp: every STEPth slice, COLUMNS per row."""
 import gzip
 import json
 import sys
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-STEP, COLUMNS, VOXEL = 2, 11, 0.3906     # slices kept, tiles per row, voxel size in mm
+STEP, COLUMNS, VOXEL = 4, 9, 0.2006     # slices kept, tiles per row, voxel size in mm
 
 raw = Path(sys.argv[1]).read_bytes()
 start = raw.index(b"end_header\n") + 11
@@ -21,12 +21,12 @@ lines = [x.split() for x in raw[:start].decode().splitlines()]
 kinds = {"float": "<f4", "uchar": "u1", "int": "<i4"}
 n = int(next(x[2] for x in lines if x[:2] == ["element", "vertex"]))
 ply = np.frombuffer(raw, np.dtype([(x[2], kinds[x[1]]) for x in lines if x[0] == "property"]), n, start)
-volume = np.load(sys.argv[2])
+volume = np.load(sys.argv[2]) / np.float32(65535)
 size = np.array(volume.shape[::-1], float)
 
 columns = lambda *names: np.stack([ply[c] for c in names], 1).astype(float)
-p = columns("x", "y", "z") / VOXEL                       # in voxels, voxel centres on whole numbers
-s = columns("scale_0", "scale_1", "scale_2") - np.log(VOXEL)
+p = columns("x", "y", "z") / VOXEL - 0.5                 # in voxels; the scene has voxel i at (i + 0.5) VOXEL, the page at i
+s = np.maximum(columns("scale_0", "scale_1", "scale_2") - np.log(VOXEL), -3)   # thinner than 0.05 voxel shows no difference
 q = columns("rot_0", "rot_1", "rot_2", "rot_3")
 q /= np.linalg.norm(q, axis=1, keepdims=True)
 opacity = 1 / (1 + np.exp(-ply["opacity"].astype(float)))
@@ -44,7 +44,7 @@ byte = lambda a: np.rint(np.clip(a, 0, 1) * 255).astype(np.uint8)
 planes = [grid & 255, grid >> 8, byte((s - low) / (high - low)), byte(opacity)[:, None], byte(value / top)[:, None],
           np.rint(q * 127).astype(np.int8).view(np.uint8)]
 body = b"".join(a[order, c].astype(np.uint8).tobytes() for a in planes for c in range(a.shape[1]))
-air = float(np.median(volume[:4]))
+air = float(np.median(volume[volume < volume.max() / 2]))
 meta = json.dumps(dict(count=n, bulk=int(bulk.sum()), size=size.astype(int).tolist(), step=STEP, columns=COLUMNS, sigma=[low, high], top=top, air=round(air, 4))).encode()
 out = Path(__file__).resolve().parents[1] / "static/ctgs"
 out.mkdir(exist_ok=True)

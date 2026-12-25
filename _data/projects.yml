@@ -29,7 +29,7 @@ items:
         - 定数・三線形・平面ステップの 3 種類の葉、厳密な CUDA レイ積分、保留ビューに基づく細分化の判定、エッジ保存正則化を組み合わせ、ノート PC の GPU で 1 回の学習は<strong>約 9 分</strong>です。
   - title:
       en: X-ray Projection-to-Mesh
-      zh: X 射线投影到表面网格
+      zh: 由 CT 投影直接生成表面网格
       ja: X 線投影から表面メッシュへ
     status:
       en: Ongoing
