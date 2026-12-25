@@ -3,24 +3,41 @@ layout: default
 title: Projects
 nav: projects
 ---
-{% for l in site.data.ui.langs -%}
-<div data-lang="{{ l.code }}" lang="{{ l.html }}">
-  <h1 class="page-title">{{ site.data.ui.headings.projects[l.code] }}</h1>
+{%- assign ui = site.data.ui -%}
+{%- assign shown = site.data.projects.items | where_exp: "item", "item.viewer" -%}
+<div class="page-head">
+  {%- for l in ui.langs %}
+  <h1 class="page-title" data-lang="{{ l.code }}" lang="{{ l.html }}">{{ ui.headings.projects[l.code] }}</h1>
+  {%- endfor %}
+  <div class="pager">
+    <button type="button" data-go="-1"><span class="sr-only">{% include t.html v=ui.previous %}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span role="status"><b>1</b> <i>|</i> {{ shown.size }}</span>
+    <button type="button" data-go="1"><span class="sr-only">{% include t.html v=ui.next %}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 </div>
-{% endfor %}
-{% for item in site.data.projects.items %}
+{%- comment -%} Projects with a viewer share one row that slides sideways (static/js/slides.js); the others are listed below it. {%- endcomment %}
+<div class="slides">
+{%- for item in site.data.projects.items %}
+{%- unless item.viewer %}{% continue %}{% endunless %}
+{%- assign n = forloop.index %}
+<div id="{{ item.id }}" class="work-anchor">
+  {% if item.viewer == "octree" %}{% include octree.html item=item n=n %}{% elsif item.viewer == "mesh" %}{% include mesh.html item=item n=n %}{% else %}{% include ctgs.html item=item n=n %}{% endif %}
+</div>
+{%- endfor %}
+</div>
+<script src="/static/js/slides.js"></script>
+{%- for item in site.data.projects.items %}
+{%- if item.viewer %}{% continue %}{% endif %}
+{%- assign n = forloop.index %}
 <div id="{{ item.id | default: forloop.index }}" class="work-anchor">
-  {% assign n = forloop.index %}
-  {% if item.viewer == "octree" %}{% include octree.html item=item n=n %}{% elsif item.viewer == "mesh" %}{% include mesh.html item=item n=n %}{% else %}
-  {% for l in site.data.ui.langs %}
+  {% for l in ui.langs %}
   <div data-lang="{{ l.code }}" lang="{{ l.html }}">
     {% include work.html item=item lang=l.code n=n %}
   </div>
   {% endfor %}
-  {% endif %}
 </div>
-{% endfor %}
-{% for l in site.data.ui.langs %}
+{%- endfor %}
+{% for l in ui.langs %}
 <div data-lang="{{ l.code }}" lang="{{ l.html }}">
   <p class="note">{{ site.data.projects.coursework[l.code] }}</p>
 </div>

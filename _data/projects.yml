@@ -59,6 +59,28 @@ items:
         - 最適化中にトポロジーを変更でき、メッシュが複数の部分に分かれたり、貫通穴や内部空洞が形成されたりします。物体のトポロジーを事前に知る必要はありません。
         - 6 つのベンチマーク形状すべてで正しいトポロジーを復元しました。表面誤差はバウンディングボックス対角線の約 <strong>0.1～0.15%</strong>で、ネイティブ CUDA により各形状を <strong>1 分未満</strong>でフィッティングできます。
   - title:
+      en: "CTGS: Hybrid Gaussian Splatting for Industrial CT"
+      zh: CTGS：面向工业 CT 的混合高斯泼溅
+      ja: CTGS：工業用 CT のためのハイブリッドガウススプラッティング
+    url: /static/paper/CTGS%20Hybrid%20Gaussian%20Splatting%20for%20Compact%20Industrial%20CT%20Representation.pdf
+    venue: Accepted by ICPE 2026
+    subtitle:
+      en: Separate Gaussians for Surface and Interior
+      zh: 表面与内部分工的高斯表示
+      ja: 表面と内部を分担するガウス表現
+    id: ctgs
+    viewer: ctgs
+    bullets:
+      en:
+        - Surface Gaussians are thin and lie along the material boundary, including the walls of the inner pores.
+        - Bulk Gaussians fill the material and store its density. The density at any point is the average of the Bulk Gaussians there, weighted by opacity and distance.
+      zh:
+        - Surface 高斯又薄又平，贴着材料边界分布，内部孔洞的壁面也包括在内。
+        - Bulk 高斯填满材料内部，记录各处的密度。任意一点的密度，由该处的 Bulk 高斯按不透明度和距离加权平均得到。
+      ja:
+        - Surface ガウスは薄く平たい形で、内部の空隙の壁面も含めて材料境界に沿って並びます。
+        - Bulk ガウスは材料の内部を満たし、密度を保持します。任意の点の密度は、その位置の Bulk ガウスを不透明度と距離で重み付け平均して求めます。
+  - title:
       en: CT Simulation Software
       zh: CT 模拟软件
       ja: CT シミュレーションソフトウェア

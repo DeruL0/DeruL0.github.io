@@ -46,4 +46,6 @@ blog_empty: { en: No posts yet., zh: 还没有文章。, ja: まだ記事はあ�
 email: { en: Email, zh: 邮箱, ja: メール }
 details: { en: View details, zh: 查看详情, ja: 詳細を見る }
 back: { en: ← All posts, zh: ← 全部文章, ja: ← 記事一覧 }
+previous: { en: Previous project, zh: 上一个项目, ja: 前のプロジェクト }
+next: { en: Next project, zh: 下一个项目, ja: 次のプロジェクト }
 close: { en: Close, zh: 关闭, ja: 閉じる }

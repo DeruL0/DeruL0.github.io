@@ -1,0 +1,28 @@
+# The CTGS view on /projects/ (_includes/ctgs.html): the bunny, trained for this page with the project's June 2026 settings
+# (surface spacing 3 voxels, bulk lattice spacing 2 and sigma 1, 250 iterations). Not one of the paper's test objects.
+# psnr: bulk readout inside the material, measured on the file the page loads; size: that file (the 16-bit scan is 27.5 MB).
+# Files come from tools/export_ctgs.py; main, scan, recon and diff.webp are stills of the start position.
+view: { az: 0.55, tilt: 0.3 }
+slices: { start: 101, of: 202 }
+surface: "43,893"
+bulk: "390,053"
+psnr: "29.7"
+size: 0.91 MB
+source:
+  en: "This is a simulated CT scan of the Stanford Bunny (261 × 261 × 202 voxels), trained for this page. For the results in the paper, see <a href=\"/publications/#ctgs\">Publications</a>."
+  zh: "数据是 Stanford Bunny 的模拟 CT 扫描（261 × 261 × 202 体素），专为本页训练；论文中的实验结果见<a href=\"/publications/#ctgs\">论文页</a>。"
+  ja: "Stanford Bunny のシミュレーション CT スキャン（261 × 261 × 202 ボクセル）を使い、このページのために学習しました。論文の実験結果は<a href=\"/publications/#ctgs\">論文ページ</a>をご覧ください。"
+text:
+  start: { en: Open in 3D, zh: 打开三维视图, ja: 3D で開く }
+  show: { en: Gaussians shown, zh: 显示的高斯, ja: 表示するガウス }
+  both: { en: Both, zh: 全部, ja: すべて }
+  cut: { en: Cut depth, zh: 剖切深度, ja: 切断の深さ }
+  surface: { en: Surface Gaussians, zh: Surface 高斯, ja: Surface ガウス }
+  bulk: { en: Bulk Gaussians, zh: Bulk 高斯, ja: Bulk ガウス }
+  psnr: { en: PSNR inside the material, zh: 材料内部 PSNR, ja: 材料内部の PSNR }
+  size: { en: Gaussian file on this page, zh: 本页的高斯文件, ja: このページのガウスファイル }
+  panel_scan: { en: Original CT on the cut, zh: 切面上的原始 CT, ja: 切断面の元の CT }
+  panel_recon: { en: Density from the Bulk Gaussians, zh: 由 Bulk 高斯算出的密度, ja: Bulk ガウスから求めた密度 }
+  panel_diff: { en: Difference (5×), zh: 两者的差异（放大 5 倍）, ja: 両者の差（5 倍に強調） }
+  hint: { en: "Move the slider to cut deeper and drag the model to rotate it. The slices below follow the cut and are computed live in your browser.", zh: 拉动滑块改变剖切深度，拖动模型可以旋转。下方切面随之变化，由浏览器实时计算。, ja: スライダーで切断の深さを変え、ドラッグでモデルを回転できます。下の断面は切断位置に合わせてブラウザがリアルタイムに計算します。 }
+  stage: { en: "3D Gaussian scene; arrow keys rotate it", zh: 三维高斯场景，可用方向键旋转, ja: 3D ガウスシーン。矢印キーで回転 }

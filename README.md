@@ -22,6 +22,8 @@ direct links, and a `cover`: a crop without small print (the full figure opens o
 picture made of `static/picture/hero-xray.webp` and `hero-mesh.webp` (same size and framing).
 Work experience is on /experience/ only. The Blog menu appears after the first post is published.
 
+Projects with a `viewer` share one sideways row at the top of /projects/ (`static/js/slides.js`); the rest are listed below it.
+
 ## Octree viewer
 
 The project marked `viewer: octree` shows `_includes/octree.html` instead of a picture. The page downloads the stored
@@ -35,6 +37,12 @@ The home page shows those stills and downloads the 2 MB file only when its slice
 The project marked `viewer: mesh` shows `_includes/mesh.html`: a recorded fit of the Rocker Arm. The page only shows four
 stills of its first step (`static/mesh/main.webp`, `scan`, `mesh`, `diff`); pressing Start loads `rocker.bin.gz` and
 `rocker.webp` (written by `tools/export_mesh.py`) and `static/js/mesh.js` draws them with WebGL. Text: `_data/mesh.yml`.
+
+## CTGS viewer
+
+The project marked `viewer: ctgs` shows `_includes/ctgs.html`: a Gaussian scene that a plane cuts open. The page first shows
+four stills of the start position (`static/ctgs/main.webp`, `scan`, `recon`, `diff`); the button loads `bunny.bin.gz` and
+`slices.webp` (written by `tools/export_ctgs.py`) and `static/js/ctgs.js` draws them with WebGL. Text and numbers: `_data/ctgs.yml`.
 
 ## Languages
 

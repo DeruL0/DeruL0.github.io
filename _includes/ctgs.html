@@ -1,0 +1,58 @@
+{%- comment -%} The CTGS project: a Gaussian scene to cut open, then its notes. Drawn by static/js/ctgs.js. {%- endcomment -%}
+{%- assign c = site.data.ctgs -%}
+{%- assign t = c.text -%}
+{%- assign shared = site.data.mesh.text -%}
+<article class="work work--wide">
+  {%- for l in site.data.ui.langs %}
+  <div data-lang="{{ l.code }}" lang="{{ l.html }}">{% include work-head.html item=include.item lang=l.code n=include.n %}</div>
+  {%- endfor %}
+
+  <div class="board" id="ctgs-board" data-az="{{ c.view.az }}" data-tilt="{{ c.view.tilt }}">
+    <div class="board__stage board__stage--turn" role="group" aria-labelledby="ctgs-stage">
+      <span class="sr-only" id="ctgs-stage">{% include t.html v=t.stage %}</span>
+      <img src="/static/ctgs/main.webp" alt="" width="1455" height="1040" loading="lazy">
+      <canvas data-draw="main"></canvas>
+      <button type="button" class="btn btn--solid board__start">{% include t.html v=t.start %}</button>
+    </div>
+
+    <div class="board__side">
+      <fieldset class="board__pick">
+        <legend>{% include t.html v=t.show %}</legend>
+        <label><input type="radio" name="ctgs-show" value="both" autocomplete="off" checked disabled><span>{% include t.html v=t.both %}</span></label>
+        <label><input type="radio" name="ctgs-show" value="surface" autocomplete="off" disabled><span>Surface</span></label>
+        <label><input type="radio" name="ctgs-show" value="bulk" autocomplete="off" disabled><span>Bulk</span></label>
+      </fieldset>
+      <div class="board__slice">
+        <label for="ctgs-cut">{% include t.html v=t.cut %}</label> <output>{{ c.slices.start }}</output> / {{ c.slices.of }}
+        <input id="ctgs-cut" type="range" min="0" max="{{ c.slices.of }}" step="any" value="{{ c.slices.start }}" autocomplete="off" disabled>
+      </div>
+      <dl class="board__stats">
+        <div><dt class="board__dot">{% include t.html v=t.surface %}</dt><dd>{{ c.surface }}</dd></div>
+        <div><dt class="board__dot board__dot--bulk">{% include t.html v=t.bulk %}</dt><dd>{{ c.bulk }}</dd></div>
+        <div><dt>{% include t.html v=t.psnr %}</dt><dd>{{ c.psnr }} dB</dd></div>
+        <div><dt>{% include t.html v=t.size %}</dt><dd>{{ c.size }}</dd></div>
+      </dl>
+      <p class="board__status" role="status"><span data-when="loading">{% include t.html v=shared.loading %}</span><span data-when="error">{% include t.html v=shared.error %}</span></p>
+    </div>
+
+    {%- assign panels = "scan,recon,diff" | split: "," %}
+    {%- for name in panels %}
+    {%- assign label = "panel_" | append: name %}
+    <figure>
+      <div class="board__panel"><img src="/static/ctgs/{{ name }}.webp" alt="" width="540" height="540" loading="lazy"><canvas data-draw="{{ name }}"></canvas></div>
+      <figcaption>{% assign caption = t[label] %}{% include t.html v=caption %}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+  <p class="board__hint">{% include t.html v=t.hint %}</p>
+  <p class="board__hint board__source">{% include t.html v=c.source %}</p>
+
+  {%- for l in site.data.ui.langs %}
+  <ul class="points" data-lang="{{ l.code }}" lang="{{ l.html }}">
+    {%- for p in include.item.bullets[l.code] %}
+    <li>{{ p }}</li>
+    {%- endfor %}
+  </ul>
+  {%- endfor %}
+</article>
+<script src="/static/js/ctgs.js" defer></script>
