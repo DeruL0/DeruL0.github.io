@@ -11,6 +11,6 @@ lead:
   ja: <a href="http://www.n.t.u-tokyo.ac.jp/">東京大学</a>の大学院生として、<a href="https://researchmap.jp/yukie/">長井超慧准教授</a>の指導のもと、工業用 CT データの 3D 再構成と効率的な表現を研究しています。
 
 focus:
-  en: [3D Vision, Computer Graphics, Neural Rendering, GPU Computing]
-  zh: [三维视觉, 计算机图形学, 神经渲染, GPU 加速计算]
-  ja: [3D ビジョン, コンピュータグラフィックス, ニューラルレンダリング, GPU コンピューティング]
+  en: [3D Vision, Computer Graphics, Gaussian Splatting, GPU Computing]
+  zh: [三维视觉, 计算机图形学, 高斯泼溅, GPU 加速计算]
+  ja: [3D ビジョン, コンピュータグラフィックス, ガウススプラッティング, GPU コンピューティング]
