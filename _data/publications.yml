@@ -33,19 +33,19 @@
     ja: CTGS 図
   summary:
     en: "Separate Surface and Bulk Gaussians represent the material boundaries and the interior density of an industrial CT scan. Files shrink by up to <strong>35×</strong> (947 MB → 27 MB), with a mesh error of only <strong>0.23–0.50%</strong> of the bounding-box diagonal."
-    zh: 分开使用 Surface 高斯和 Bulk 高斯，分别表示工业 CT 的材料边界和内部密度。文件最多压缩 <strong>35 倍</strong>（947 MB → 27 MB），提取网格的误差仅为包围盒对角线的 <strong>0.23%～0.50%</strong>。
+    zh: 分开使用 Surface 高斯和 Bulk 高斯，分别表示工业 CT 的材料边界和内部密度。文件最高压缩 <strong>35 倍</strong>（947 MB → 27 MB），提取网格的误差仅为包围盒对角线的 <strong>0.23%～0.50%</strong>。
     ja: Surface ガウスと Bulk ガウスを使い分け、工業用 CT の材料境界と内部密度をそれぞれ表現します。ファイルは最大で <strong>35 分の 1</strong>（947 MB → 27 MB）に圧縮され、抽出メッシュの誤差はバウンディングボックス対角線のわずか <strong>0.23～0.50%</strong> です。
   bullets:
     en:
       - Converts an industrial CT volume into a compact Gaussian scene, with Surface Gaussians for the material boundaries and Bulk Gaussians for the interior density, each optimized for its own role.
       - Keeps internal structures such as voids and density variations, which supports downstream analysis such as surface extraction.
-      - "Files shrink by <strong>9–35×</strong> on three test objects; meshes extracted from two of them have a normalized Chamfer-L1 error of <strong>0.23–0.50%</strong>."
+      - "Files shrink by up to <strong>35×</strong>; meshes extracted from two test objects have a normalized Chamfer-L1 error of <strong>0.23–0.50%</strong>."
     zh:
       - 将工业 CT 体数据转换为紧凑的高斯场景：Surface 高斯表示材料边界，Bulk 高斯表示内部密度，两部分分工优化。
       - 空洞、密度变化等内部结构都能保留，便于后续的表面提取与分析。
-      - 三组测试数据的文件压缩 <strong>9～35 倍</strong>；其中两组评估了提取网格，归一化 Chamfer-L1 误差为 <strong>0.23%～0.50%</strong>。
+      - 文件最高压缩 <strong>35 倍</strong>；两组测试数据的提取网格，归一化 Chamfer-L1 误差为 <strong>0.23%～0.50%</strong>。
     ja:
       - 工業用 CT ボリュームをコンパクトなガウスシーンへ変換します。Surface ガウスが材料境界を、Bulk ガウスが内部密度を担い、それぞれの役割に応じて最適化します。
       - 空隙や密度の変化などの内部構造を保持し、表面抽出などの後続の解析に利用できます。
-      - 3 つのテストデータでファイルサイズを <strong>9～35 分の 1</strong> に圧縮。うち 2 つで評価した抽出メッシュの正規化 Chamfer-L1 誤差は <strong>0.23～0.50%</strong> です。
+      - ファイルサイズを最大 <strong>35 分の 1</strong> に圧縮。2 つのテストデータで評価した抽出メッシュの正規化 Chamfer-L1 誤差は <strong>0.23～0.50%</strong> です。
   featured: true

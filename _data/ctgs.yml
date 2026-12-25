@@ -2,13 +2,14 @@
 # Scan: the Stanford mesh with 340 random pores, projected with the CT framework's physical model (polychromatic, scatter, photon noise;
 # 256 views on a 1024 x 1024 detector) and reconstructed with its FBP; averaged 2 x 2 x 2 before training, as in the paper.
 # Training: the paper's preset clearance_balanced_246 (SAD-GS commit ffd1450), 500 iterations, surface spacing 3 voxels.
-# psnr: whole volume, peak = material minus air, measured on the file the page loads; size: that file.
+# psnr: voxels of the material mask only, as in the paper (air is not reconstructed); peak = material minus air,
+# measured on the file the page loads; size: that file.
 # Files come from tools/export_ctgs.py; main, scan, recon and diff.webp are stills of the start position.
 view: { az: 0.55, tilt: 0.3 }
 slices: { start: 158, of: 317, files: 9 }
 surface: "94,790"
 bulk: "331,254"
-psnr: "27.6"
+psnr: "25.7"
 size: 3.3 MB
 source:
   en: "Data: <a href=\"https://graphics.stanford.edu/data/3Dscanrep/\">Stanford Bunny</a>"
@@ -21,7 +22,7 @@ text:
   cut: { en: Cut depth, zh: 剖切深度, ja: 切断の深さ }
   surface: { en: Surface Gaussians, zh: Surface 高斯, ja: Surface ガウス }
   bulk: { en: Bulk Gaussians, zh: Bulk 高斯, ja: Bulk ガウス }
-  psnr: { en: Volume PSNR, zh: 体积 PSNR, ja: ボリューム PSNR }
+  psnr: { en: PSNR (material), zh: PSNR（材料区域）, ja: PSNR（材料領域） }
   size: { en: File size, zh: 文件大小, ja: ファイルサイズ }
   panel_scan: { en: Original CT on the cut, zh: 切面上的原始 CT, ja: 切断面の元の CT }
   panel_recon: { en: Density from the Bulk Gaussians, zh: 由 Bulk 高斯算出的密度, ja: Bulk ガウスから求めた密度 }
