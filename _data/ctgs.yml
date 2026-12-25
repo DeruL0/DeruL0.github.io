@@ -5,11 +5,11 @@
 # psnr: whole volume, peak = material minus air, measured on the file the page loads; size: that file.
 # Files come from tools/export_ctgs.py; main, scan, recon and diff.webp are stills of the start position.
 view: { az: 0.55, tilt: 0.3 }
-slices: { start: 158, of: 317 }
+slices: { start: 158, of: 317, files: 9 }
 surface: "94,790"
 bulk: "331,254"
 psnr: "27.6"
-size: 4.2 MB
+size: 3.3 MB
 source:
   en: "Data: <a href=\"https://graphics.stanford.edu/data/3Dscanrep/\">Stanford Bunny</a>"
   zh: "数据：<a href=\"https://graphics.stanford.edu/data/3Dscanrep/\">Stanford Bunny</a>"

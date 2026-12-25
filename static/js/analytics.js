@@ -13,7 +13,8 @@
   var script = document.createElement('script');
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(measurementId);
-  document.head.appendChild(script);
+  // After the page itself: where the script is slow or blocked, it must not hold up loading
+  window.addEventListener('load', function() { document.head.appendChild(script); });
 
   window.dataLayer = window.dataLayer || [];
   var gtag = function() {

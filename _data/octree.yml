@@ -3,7 +3,7 @@
 # mean of both directions, as in the paper's tables. Files come from tools/export_octree.py.
 view: { y0: 98, x0: 20, dy: 693, dx: 970, zoom: 120, y: 420, x: 590 }   # voxels; zoom box starts centred on (y, x)
 slices: { min: 100, max: 640, step: 10, start: 200, of: 790 }
-runs:                       # selectable; the first loads by itself
+runs:                       # selectable; the first is in the stills
   - { name: 2 MB, file: /static/octree/2mb.bin, ratio: "1,602×", psnr: 45.49, surface: "0.035", leaves: "424,038" }
   - { name: 8 MB, file: /static/octree/8mb.bin, ratio: "399×", psnr: 46.44, surface: "0.026", leaves: "1,515,002" }
 charts:                     # x: position along the axis, 0 to 1, log scale

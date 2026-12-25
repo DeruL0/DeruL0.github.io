@@ -940,14 +940,6 @@ body:has(.viewer[open]) { overflow: hidden; }
   height: 100%;
 }
 
-.board figure > canvas {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  background: var(--stage);
-  border-radius: 6px;
-}
-
 .board__stage--turn { cursor: default; }
 .board__stage--turn[tabindex] { cursor: grab; }
 .board__stage--turn[tabindex]:active { cursor: grabbing; }
@@ -1025,6 +1017,7 @@ body:has(.viewer[open]) { overflow: hidden; }
   width: 100%;
   margin: var(--s-2) 0 0;
   accent-color: var(--ink);
+  touch-action: pan-y;
 }
 
 .board__start {
@@ -1361,7 +1354,7 @@ pre code {
   .board__again { justify-self: start; }
   .board__again, .board__slice, .board__status, .board__stats, .board figure:last-of-type { grid-column: 1 / -1; }
   .board__stats { order: 1; }  /* below the zooms, so the box and what it shows stay together */
-  .board[data-state="ready"] .board__status { display: none; }
+  .board:not([data-state="loading"], [data-state="error"]) .board__status { display: none; }
   .board-notes { grid-template-columns: 1fr; gap: var(--s-5); }
   .entry, .posts li { gap: 0; }
   .site-footer { padding-top: var(--s-7); }

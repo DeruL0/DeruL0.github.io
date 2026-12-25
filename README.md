@@ -26,10 +26,10 @@ Projects with a `viewer` share one sideways row at the top of /projects/ (`stati
 
 ## Octree viewer
 
-The project marked `viewer: octree` shows `_includes/octree.html` instead of a picture. The page downloads the stored
-reconstruction (`static/octree/2mb.bin` near the screen, `8mb.bin` when chosen); `static/js/octree-worker.js` decodes it and
+The project marked `viewer: octree` shows `_includes/octree.html` instead of a picture. The page first shows stills; once
+it is used it downloads the stored reconstruction (`static/octree/2mb.bin`, or `8mb.bin` when chosen); `static/js/octree-worker.js` decodes it and
 evaluates every slice, `static/js/octree.js` handles the controls. For newer runs, `tools/export_octree.py` rewrites the
-files; another scan also needs its grid size (`VOXELS` in the worker) and the shown box (in the tool). Then update `_data/octree.yml` and redraw the stills `static/octree/poster.webp` and `poster-recon.webp` (2 MB file, start slice).
+files; another scan also needs its grid size (`VOXELS` in the worker) and the shown box (in the tool). Then update `_data/octree.yml` and redraw the stills `static/octree/poster.webp`, `poster-recon.webp`, `scan.webp`, `recon.webp` and `cells.webp` (2 MB file, start slice and box).
 The home page shows those stills and downloads the 2 MB file only when its slice slider is used.
 
 ## Mesh viewer
@@ -41,8 +41,8 @@ stills of its first step (`static/mesh/main.webp`, `scan`, `mesh`, `diff`); pres
 ## CTGS viewer
 
 The project marked `viewer: ctgs` shows `_includes/ctgs.html`: a Gaussian scene that a plane cuts open. The page first shows
-four stills of the start position (`static/ctgs/main.webp`, `scan`, `recon`, `diff`); the button loads `bunny.bin.gz` and
-`slices.webp` (written by `tools/export_ctgs.py`) and `static/js/ctgs.js` draws them with WebGL. Text and numbers: `_data/ctgs.yml`.
+four stills of the start position (`static/ctgs/main.webp`, `scan`, `recon`, `diff`); the button loads `scene.bin.gz` and
+`slices-*.webp` (written by `tools/export_ctgs.py`) and `static/js/ctgs.js` draws them with WebGL. Text and numbers: `_data/ctgs.yml`.
 
 ## Languages
 

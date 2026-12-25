@@ -95,7 +95,7 @@ items:
       en: High-Accuracy and Customizable CT Simulation
       zh: 高精度、可定制的 CT 仿真
       ja: 高精度・カスタマイズ可能な CT シミュレーション
-    image: /static/picture/project2.png
+    image: /static/picture/project2.webp
     alt:
       en: CT Simulation Software screenshot
       zh: CT 模拟软件截图
@@ -119,7 +119,7 @@ items:
       en: Pore Network Modeling + 4D CT Analysis
       zh: 孔隙网络建模与 4D CT 分析
       ja: 孔隙ネットワークモデリング + 4D CT 解析
-    image: /static/picture/project1.png
+    image: /static/picture/project1.webp
     alt:
       en: Porous CT Analysis Suite screenshot
       zh: 多孔 CT 分析软件截图
@@ -143,7 +143,7 @@ items:
       en: DirectX 12 Mesh Processing & Visualization
       zh: 基于 DirectX 12 的网格处理与可视化
       ja: DirectX 12 メッシュ処理・可視化
-    image: /static/picture/project3.png
+    image: /static/picture/project3.webp
     alt:
       en: STL Processor screenshot
       zh: STL 处理工具截图

@@ -6,10 +6,11 @@
   const button = board.querySelector('.board__start');
 
   button.addEventListener('click', () => {
+    document.dispatchEvent(new Event('board:open'));   // the other 3D view closes: a phone may not have the memory for both
     button.disabled = true;
     board.dataset.state = 'loading';
     start().then(() => {
-      button.remove();
+      button.hidden = true;
       board.dataset.state = 'ready';
     }).catch(error => {
       console.error(error);
@@ -23,6 +24,7 @@
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
     if (!gl || !gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('WebGL 2 is not available');
 
+    const life = new AbortController(), { signal } = life;   // ends when the view closes, and its listeners with it
     const TILE = 216, DU = 4 / 384, HALF = 1.25, VIEWS = 60;   // detector tile, its cell, vertex range, measured views (as in export_mesh.py)
     const AZ = 1.15, TILT = 0.3;   // starting view, as in the stills
 
@@ -68,7 +70,7 @@
       });
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.bufferData(gl.ARRAY_BUFFER, out, gl.STATIC_DRAW);
-      for (const f of frames) f.xyz = null;
+      for (const f of frames) { f.count = f.faces.length; f.xyz = f.faces = null; }   // on the GPU now
       return { frames, top, views };
     }
 
@@ -142,7 +144,7 @@
       gl.uniform2fv(at.scale, scale);
       gl.uniform2fv(at.shift, shift);
       gl.uniform1f(at.t, part);
-      gl.drawArrays(gl.TRIANGLES, now.first, now.faces.length);
+      gl.drawArrays(gl.TRIANGLES, now.first, now.count);
     }
     const out = name => board.querySelector(`[data-draw=${name}]`);
     function size(c) {
@@ -156,10 +158,12 @@
     // ── Board ──
     const slider = board.querySelector('[type=range]'), stage = board.querySelector('.board__stage'), again = board.querySelector('.board__again');
     const say = (name, text) => { board.querySelector(`[data-is=${name}]`).textContent = text; };
-    let az = AZ, tilt = TILT, playing = 0, asked = 0;
+    const first = ['step', 'error', 'faces'].map(name => [name, board.querySelector(`[data-is=${name}]`).textContent]);
+    let az = AZ, tilt = TILT, playing = 0, asked = 0, shown = '';
 
     function draw() {
       asked = 0;
+      if (signal.aborted) return;
       const last = shape.frames.length - 1, x = +slider.value;
       let i = last;
       while (shape.frames[i].at > x) i--;
@@ -188,7 +192,14 @@
       }
       gl.disable(gl.DEPTH_TEST);
 
+      say('step', `${Math.round(between('step'))} / ${shape.frames[last].step}`);
+      say('error', `${between('error').toFixed(2)}%`);
+      say('faces', f.f.toLocaleString('en'));
+
       const k = ((Math.round(az / Math.PI * VIEWS) % (2 * VIEWS)) + 2 * VIEWS) % (2 * VIEWS), view = k % VIEWS;   // nearest measured view
+      const still = `${k} ${x} ${out('scan').clientWidth}`;
+      if (shown === still) return;   // turned by less than one view
+      shown = still;
       gl.bindFramebuffer(gl.FRAMEBUFFER, target);
       gl.viewport(0, 0, FINE, FINE);
       gl.clearColor(0, 0, 0, 0);
@@ -213,10 +224,6 @@
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         copy(out(name), w, h);
       });
-
-      say('step', `${Math.round(between('step'))} / ${shape.frames[last].step}`);
-      say('error', `${between('error').toFixed(2)}%`);
-      say('faces', f.f.toLocaleString('en'));
     }
     const redraw = () => { if (!asked) asked = requestAnimationFrame(draw); };
 
@@ -235,17 +242,42 @@
 
     const shape = await load('rocker');
     const turn = (x, y) => { az -= x; tilt = Math.min(1.4, Math.max(-1.4, tilt + y)); redraw(); };
-    stage.addEventListener('pointerdown', event => stage.setPointerCapture(event.pointerId));
-    stage.addEventListener('pointermove', event => { if (stage.hasPointerCapture(event.pointerId)) turn(event.movementX * 0.008, event.movementY * 0.008); });
+    let held = null;   // where the pointer was; movementX is not reliable for touch
+    stage.addEventListener('pointerdown', event => { stage.setPointerCapture(event.pointerId); held = event; }, { signal });
+    stage.addEventListener('pointermove', event => {
+      if (!held || held.pointerId !== event.pointerId || !stage.hasPointerCapture(event.pointerId)) return;
+      turn((event.clientX - held.clientX) * 0.008, (event.clientY - held.clientY) * 0.008);
+      held = event;
+    }, { signal });
     stage.addEventListener('keydown', event => {
       const move = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[event.key];
       if (move) { event.preventDefault(); turn(...move); }
-    });
-    slider.addEventListener('input', () => { stop(); redraw(); });
-    again.addEventListener('click', run);
-    window.addEventListener('resize', redraw);
+    }, { signal });
+    slider.addEventListener('input', () => { stop(); redraw(); }, { signal });
+    again.addEventListener('click', run, { signal });
     slider.disabled = again.hidden = false;
     stage.tabIndex = 0;
+
+    // Closed by the other view, or by the phone (it takes the memory of a page in the background): back to the stills and the button
+    function close() {
+      if (signal.aborted) return;
+      life.abort();
+      stop();
+      watch.disconnect();
+      board.querySelectorAll('canvas').forEach(c => { c.width = c.height = 0; });
+      slider.value = 0;
+      for (const [name, text] of first) say(name, text);
+      slider.disabled = again.hidden = true;
+      stage.removeAttribute('tabindex');
+      delete board.dataset.state;
+      button.hidden = button.disabled = false;
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+    canvas.addEventListener('webglcontextlost', close);
+    document.addEventListener('board:open', close, { signal });
+    const watch = new ResizeObserver(redraw);
+    watch.observe(stage);
+    if (gl.isContextLost()) throw new Error('context lost');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { slider.value = 1; redraw(); } else run();
   }
 })();

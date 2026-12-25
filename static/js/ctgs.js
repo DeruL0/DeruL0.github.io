@@ -6,10 +6,11 @@
   const button = board.querySelector('.board__start');
 
   button.addEventListener('click', () => {
+    document.dispatchEvent(new Event('board:open'));   // the other 3D view closes: a phone may not have the memory for both
     button.disabled = true;
     board.dataset.state = 'loading';
     start().then(() => {
-      button.remove();
+      button.hidden = true;
       board.dataset.state = 'ready';
     }).catch(error => {
       console.error(error);
@@ -20,20 +21,30 @@
 
   async function start() {
     const canvas = document.createElement('canvas');   // everything is drawn here, then copied to the visible canvases
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false });
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, depth: false });
     if (!gl || !gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('WebGL 2 is not available');
 
+    const life = new AbortController(), { signal } = life;   // ends when the view closes, and its listeners with it
+
     // ── Files ──
+    const strips = Array.from({ length: board.dataset.files }, (_, i) => Object.assign(new Image(), { src: `/static/ctgs/slices-${i}.webp` }));
     const get = async url => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} ${url}`); return r; };
-    const sheet = new Image();
-    sheet.src = '/static/ctgs/slices.webp';
-    const [packed] = await Promise.all([get('/static/ctgs/bunny.bin.gz'), sheet.decode()]);
-    const file = new Uint8Array(await new Response(packed.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-    const from = 4 + new DataView(file.buffer).getUint32(0, true);
-    const { count, bulk, size, step, columns, sigma, top, air } = JSON.parse(new TextDecoder().decode(file.subarray(4, from)));
-    const PLANE = [0, 2, 4, 1, 3, 5, 8, 9, 10, 11, 6, 12, 13, 14, 15], STRIDE = 16;   // where each plane of the file goes in a Gaussian's 16 bytes
-    const packedScene = new Uint8Array(STRIDE * count);
-    PLANE.forEach((to, k) => { for (let i = 0, a = from + k * count; i < count; i++) packedScene[STRIDE * i + to] = file[a + i]; });
+    const STRIDE = 16;   // bytes per Gaussian on the GPU
+    const packed = await get('/static/ctgs/scene.bin.gz');
+    const { gaussianData, count, bulk, size, step, columns, sigma, top, air } = unpack(await new Response(packed.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    function unpack(buffer) {
+      const file = new Uint8Array(buffer), from = 4 + new DataView(buffer).getUint32(0, true);
+      const head = JSON.parse(new TextDecoder().decode(file.subarray(4, from))), n = head.count;
+      const out = new Uint8Array(STRIDE * n), places = new Uint16Array(out.buffer);
+      for (let k = 0; k < 3; k++) for (let i = 0, a = from + k * n, at = 0; i < n; i++) {   // positions: zigzag differences
+        const z = file[a + i] | file[a + 3 * n + i] << 8;
+        at += z >> 1 ^ -(z & 1);
+        places[STRIDE / 2 * i + k] = Math.min(8 * at, 65535);
+      }
+      [8, 9, 10, 11, 6, 12, 13, 14, 15].forEach((to, k) => { for (let i = 0, a = from + (6 + k) * n; i < n; i++) out[STRIDE * i + to] = file[a + i]; });
+      for (let i = 0; i < out.length; i += STRIDE) out[i + 9] += out[i + 8];
+      return { ...head, gaussianData: { bytes: out } };
+    }
 
     // ── WebGL ──
     const LAMP = `const vec3 BLUE = vec3(0.35, 0.49, 0.71), LAMP = normalize(vec3(-0.45, 0.65, 0.75));
@@ -157,7 +168,8 @@
     const scene = gl.createVertexArray(), none = gl.createVertexArray();
     gl.bindVertexArray(scene);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, packedScene, gl.STATIC_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, gaussianData.bytes, gl.STATIC_DRAW);
+    gaussianData.bytes = null;   // on the GPU now
     for (const i of [0, 1, 2, 3]) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); }
     function gaussians(first, n) {
       gl.bindVertexArray(scene);
@@ -173,7 +185,13 @@
       return t;
     }
     const scan = texture();
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, sheet);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R8, columns * size[0], Math.ceil(Math.ceil(size[2] / step) / columns) * size[1]);
+    for (let row = 0; strips.length; row++) {   // decoded one at a time: together they would take 55 MB
+      const strip = strips.shift();
+      await strip.decode();
+      gl.bindTexture(gl.TEXTURE_2D, scan);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, row * size[1], gl.RED, gl.UNSIGNED_BYTE, strip);
+    }
     const model = texture(), target = gl.createFramebuffer(), fine = [2 * size[0], 2 * size[1]];   // 2 x 2 samples per voxel
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, ...fine);
     gl.bindFramebuffer(gl.FRAMEBUFFER, target);
@@ -212,12 +230,20 @@
     // ── Board ──
     const slider = board.querySelector('[type=range]'), stage = board.querySelector('.board__stage');
     const LAYERS = { both: [0, count], surface: [bulk, count - bulk], bulk: [0, bulk] };
-    let az = +board.dataset.az, tilt = +board.dataset.tilt, asked = 0, playing = 0;
+    let az = +board.dataset.az, tilt = +board.dataset.tilt, asked = 0, playing = 0, shown = '';
+    let last = 0, gap = 0, coarse = false, rest = 0;
 
-    function draw() {
+    // On a slow device the main picture is drawn at half the resolution while it moves, and sharp again once it rests
+    function draw(now) {
       asked = 0;
+      if (signal.aborted) return;
+      if (now - last < 250) gap = 0.8 * gap + 0.2 * (now - last);
+      last = now;
+      coarse ||= gap > 40;
+      clearTimeout(rest);
+      if (coarse && now) rest = setTimeout(draw, 200);
       const cut = size[2] - slider.value, z = Math.min(Math.floor((size[2] - 1) / step) * step, Math.round(cut / step) * step);
-      const [w, h] = fit(out('main'), 2), zoom = 1.76 / LONG / Math.max(1, 1.05 * h / w);
+      const [w, h] = fit(out('main'), coarse && now ? 1 : 2), zoom = 1.76 / LONG / Math.max(1, 1.05 * h / w);
       const [c, s, d, e] = [Math.cos(az), Math.sin(az), Math.cos(tilt), Math.sin(tilt)];
       const [from, n] = LAYERS[board.querySelector('[name=ctgs-show]:checked').value];
       const both = n === count;   // then the Bulk Gaussians give the outline, the Surface Gaussians colour and light
@@ -259,6 +285,10 @@
       gl.uniform1i(shade.at.bent, 1);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       copy(out('main'), w, h);
+      board.querySelector('output').textContent = Math.round(slider.value);
+      const still = `${z} ${out('scan').clientWidth}`;
+      if (shown === still) return;   // turning the model does not change the slices
+      shown = still;
 
       gl.bindFramebuffer(gl.FRAMEBUFFER, target);
       gl.viewport(0, 0, ...fine);
@@ -283,26 +313,53 @@
         gl.drawArrays(gl.TRIANGLES, 0, 3);
         copy(out(name), w, h);
       });
-      board.querySelector('output').textContent = Math.round(slider.value);
     }
     const redraw = () => { if (!asked) asked = requestAnimationFrame(draw); };
 
     const stop = () => { cancelAnimationFrame(playing); playing = 0; };
     const turn = (x, y) => { az += x; tilt = Math.min(1.4, Math.max(-1.4, tilt + y)); redraw(); };
-    stage.addEventListener('pointerdown', event => stage.setPointerCapture(event.pointerId));
-    stage.addEventListener('pointermove', event => { if (stage.hasPointerCapture(event.pointerId)) turn(event.movementX * 0.008, event.movementY * 0.008); });
+    let held = null;   // where the pointer was; movementX is not reliable for touch
+    stage.addEventListener('pointerdown', event => { stage.setPointerCapture(event.pointerId); held = event; }, { signal });
+    stage.addEventListener('pointermove', event => {
+      if (!held || held.pointerId !== event.pointerId || !stage.hasPointerCapture(event.pointerId)) return;
+      turn((event.clientX - held.clientX) * 0.008, (event.clientY - held.clientY) * 0.008);
+      held = event;
+    }, { signal });
     stage.addEventListener('keydown', event => {
       const move = { ArrowLeft: [-0.1, 0], ArrowRight: [0.1, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] }[event.key];
       if (move) { event.preventDefault(); turn(...move); }
-    });
-    slider.addEventListener('input', () => { stop(); redraw(); });
-    board.querySelectorAll('[name=ctgs-show]').forEach(x => { x.disabled = false; x.addEventListener('change', redraw); });
-    window.addEventListener('resize', redraw);
+    }, { signal });
+    slider.addEventListener('input', () => { stop(); redraw(); }, { signal });
+    board.querySelectorAll('[name=ctgs-show]').forEach(x => { x.disabled = false; x.addEventListener('change', redraw, { signal }); });
     slider.disabled = false;
     stage.tabIndex = 0;
-    draw();
+    const home = +slider.value;
+
+    // Closed by the other view, or by the phone (it takes the memory of a page in the background): back to the stills and the button
+    function close() {
+      if (signal.aborted) return;
+      life.abort();
+      stop();
+      clearTimeout(rest);
+      watch.disconnect();
+      board.querySelectorAll('canvas').forEach(c => { c.width = c.height = 0; });
+      slider.value = home;
+      board.querySelector('output').textContent = home;
+      board.querySelectorAll('[name=ctgs-show]').forEach((x, i) => { x.checked = !i; x.disabled = true; });
+      slider.disabled = true;
+      stage.removeAttribute('tabindex');
+      delete board.dataset.state;
+      button.hidden = button.disabled = false;
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
+    }
+    canvas.addEventListener('webglcontextlost', close);
+    document.addEventListener('board:open', close, { signal });
+    const watch = new ResizeObserver(redraw);
+    watch.observe(stage);
+    if (gl.isContextLost()) throw new Error('context lost');
+    draw(0);
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const home = +slider.value, begin = performance.now();   // once: the cut closes and opens again
+    const begin = performance.now();   // once: the cut closes and opens again
     const tick = now => {
       const t = Math.min(1, Math.max(0, now - begin) / 4000);
       slider.value = home * (1 + Math.cos(2 * Math.PI * t)) / 2;

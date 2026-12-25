@@ -1,7 +1,7 @@
 // The octree on the home page and on /projects/: every slice and zoom is evaluated from the stored file by octree-worker.js.
 (function () {
   const board = document.querySelector('#octree-board'), hero = document.querySelector('.sweep--octree');
-  if (!(board || hero) || !window.Worker || !window.IntersectionObserver) return;
+  if (!(board || hero) || !window.Worker) return;
 
   let worker, lastId = 0;
   const waiting = new Map();
@@ -41,6 +41,11 @@
   }
 
   const ratio = () => Math.min(2, window.devicePixelRatio || 1);  // canvas pixels follow the screen, so leaves stay sharp
+  // Fetch early when a mouse or the keyboard arrives; a finger may only be scrolling past
+  const ahead = (element, fetch) => {
+    element.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') fetch(); });
+    element.addEventListener('focusin', fetch);
+  };
   const clamp = (v, low, high) => Math.min(high, Math.max(low, v));
   const numbers = (data, ...names) => Object.fromEntries(names.map(n => [n, +data[n]]));
   function paint(canvas, { width, height }, pixels) {
@@ -67,7 +72,7 @@
       paint(layer('right'), view, cells);
     });
     slider.addEventListener('input', () => { hero.querySelector('output').value = slider.value; update(); });
-    for (const type of ['pointerenter', 'focus']) slider.addEventListener(type, () => { ask(file).catch(() => {}); }, { once: true });
+    ahead(slider, () => { ask(file).catch(() => {}); });
   }
 
   if (!board) return;
@@ -78,38 +83,53 @@
   const chosen = name => board.querySelector(`[name=octree-${name}]:checked`).value;
   const fit = name => { const c = canvas(name); return { width: Math.round(c.clientWidth * ratio()), height: Math.round(c.clientHeight * ratio()) }; };
 
-  const scans = {};
-  const scan = z => scans[z] ??= new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = () => { delete scans[z]; reject(new Error(img.src)); };
-    img.src = `/static/octree/ct/${z}.webp`;
-  });
+  const scans = new Map();   // the last few slices; one takes 2.7 MB once decoded
+  function scan(z) {
+    const found = scans.get(z) ?? new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => resolve(img);
+      img.onerror = () => { scans.delete(z); reject(new Error(img.src)); };
+      img.src = `/static/octree/ct/${z}.webp`;
+    });
+    scans.delete(z);
+    scans.set(z, found);
+    if (scans.size > 8) scans.delete(scans.keys().next().value);
+    return found;
+  }
+
+  // A picture is worked out again only if its own view changed: moving the box leaves the whole slice as it is
+  const shown = {};
+  async function picture(name, file, view) {
+    const key = JSON.stringify([file, view]);
+    if (shown[name] === key) return () => {};
+    const pixels = await ask(file, view);
+    return () => { shown[name] = key; paint(canvas(name), view, pixels); };
+  }
 
   const redraw = latest(board, async () => {
     const file = chosen('run'), z = +slider.value, whole = { z, y0, x0, dy, dx, ...fit('main'), cells: chosen('show') === 'cells' && 1 };
     const near = { z, y0: at.y - zoom / 2, x0: at.x - zoom / 2, dy: zoom, dx: zoom, ...fit('recon') };
     const leaves = { ...near, ...fit('cells'), cells: Math.round(ratio()) };
-    const [main, recon, cells, img] = await Promise.all([ask(file, whole), ask(file, near), ask(file, leaves), scan(z)]);
-    paint(canvas('main'), whole, main);
-    paint(canvas('recon'), near, recon);
-    paint(canvas('cells'), leaves, cells);
+    const [img, ...pictures] = await Promise.all([scan(z), picture('main', file, whole), picture('recon', file, near), picture('cells', file, leaves)]);
+    pictures.forEach(put => put());
     const c = Object.assign(canvas('scan'), { width: near.width, height: near.height }).getContext('2d');
     c.imageSmoothingEnabled = false;   // show the voxels as they are
     c.drawImage(img, near.x0 - x0, near.y0 - y0, zoom, zoom, 0, 0, near.width, near.height);
     board.querySelectorAll('[data-run]').forEach(el => { el.hidden = el.dataset.run !== file; });
   });
 
-  let near = false;   // nothing is fetched until the board is near the screen
-  function update() {
+  let used = false;   // until then the page shows stills, and nothing is fetched
+  function place() {
     at.y = clamp(at.y, y0 + zoom / 2, y0 + dy - zoom / 2);
     at.x = clamp(at.x, x0 + zoom / 2, x0 + dx - zoom / 2);
     box.style.left = `${(at.x - zoom / 2 - x0) / dx * 100}%`;
     box.style.top = `${(at.y - zoom / 2 - y0) / dy * 100}%`;
     box.style.width = `${zoom / dx * 100}%`;
     output.value = slider.value;
-    if (near) redraw();
+    if (used) redraw();
   }
+
+  function update() { used = true; place(); }
 
   function follow(event) {
     const r = stage.getBoundingClientRect();
@@ -117,7 +137,8 @@
     at.y = y0 + (event.clientY - r.top) / r.height * dy;
     update();
   }
-  stage.addEventListener('pointerdown', event => { stage.setPointerCapture(event.pointerId); follow(event); });
+  stage.addEventListener('pointerdown', event => { stage.setPointerCapture(event.pointerId); if (event.pointerType === 'mouse') follow(event); });
+  stage.addEventListener('click', event => { if (event.detail) follow(event); });   // a tap; a finger that scrolls the page never gets here
   stage.addEventListener('pointermove', event => { if (stage.hasPointerCapture(event.pointerId)) follow(event); });
   box.addEventListener('keydown', event => {
     const move = { ArrowLeft: [-8, 0], ArrowRight: [8, 0], ArrowUp: [0, -8], ArrowDown: [0, 8] }[event.key];
@@ -128,17 +149,16 @@
     update();
   });
   board.addEventListener('input', update);
-  window.addEventListener('resize', update);
-  // About to scrub: fetch the scan's slices ahead (1.3 MB)
-  for (const type of ['pointerenter', 'focus']) slider.addEventListener(type, () => {
-    for (let z = +slider.min; z <= +slider.max; z += +slider.step) scan(z).catch(() => {});
-  }, { once: true });
+  // Scrubbing: fetch the scan's next slices on both sides
+  const beside = () => {
+    for (const k of [-2, 2, -1, 1]) {
+      const z = +slider.value + k * slider.step;
+      if (z >= slider.min && z <= slider.max) scan(z).catch(() => {});
+    }
+  };
+  slider.addEventListener('input', beside);
+  ahead(slider, beside);
+  ahead(board, () => { ask(chosen('run')).catch(() => {}); });
 
-  update();
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some(e => e.isIntersecting)) return;
-    observer.disconnect();
-    near = true;
-    update();
-  }, { rootMargin: '300px' }).observe(board);
+  new ResizeObserver(place).observe(stage);   // also places the box at first; not the window: a phone resizes that whenever its address bar moves
 })();

@@ -7,7 +7,7 @@
   <div data-lang="{{ l.code }}" lang="{{ l.html }}">{% include work-head.html item=include.item lang=l.code n=include.n %}</div>
   {%- endfor %}
 
-  <div class="board" id="ctgs-board" data-az="{{ c.view.az }}" data-tilt="{{ c.view.tilt }}">
+  <div class="board" id="ctgs-board" data-az="{{ c.view.az }}" data-tilt="{{ c.view.tilt }}" data-files="{{ c.slices.files }}">
     <div class="board__stage board__stage--turn" role="group" aria-labelledby="ctgs-stage">
       <span class="sr-only" id="ctgs-stage">{% include t.html v=t.stage %}</span>
       <img src="/static/ctgs/main.webp" alt="" width="1455" height="1040" loading="lazy">

@@ -7,7 +7,7 @@
   <div data-lang="{{ l.code }}" lang="{{ l.html }}">{% include work-head.html item=include.item lang=l.code n=include.n %}</div>
   {%- endfor %}
 
-  <div class="board" id="octree-board" data-state="loading" data-y0="{{ v.y0 }}" data-x0="{{ v.x0 }}" data-dy="{{ v.dy }}" data-dx="{{ v.dx }}" data-zoom="{{ v.zoom }}" data-y="{{ v.y }}" data-x="{{ v.x }}">
+  <div class="board" id="octree-board" data-y0="{{ v.y0 }}" data-x0="{{ v.x0 }}" data-dy="{{ v.dy }}" data-dx="{{ v.dx }}" data-zoom="{{ v.zoom }}" data-y="{{ v.y }}" data-x="{{ v.x }}">
     <div class="board__stage">
       <img src="/static/octree/poster.webp" alt="" width="1455" height="1040" loading="lazy">
       <canvas data-draw="main"></canvas>
@@ -41,9 +41,9 @@
       <p class="board__status" role="status"><span data-when="loading">{% include t.html v=t.loading %}</span><span data-when="error">{% include t.html v=t.error %}</span></p>
     </div>
 
-    <figure><canvas data-draw="scan"></canvas><figcaption>{% include t.html v=t.panel_scan %}</figcaption></figure>
-    <figure><canvas data-draw="recon"></canvas><figcaption>{% include t.html v=t.panel_recon %}</figcaption></figure>
-    <figure><canvas data-draw="cells"></canvas>
+    <figure><div class="board__panel"><img src="/static/octree/scan.webp" alt="" width="540" height="540" loading="lazy"><canvas data-draw="scan"></canvas></div><figcaption>{% include t.html v=t.panel_scan %}</figcaption></figure>
+    <figure><div class="board__panel"><img src="/static/octree/recon.webp" alt="" width="540" height="540" loading="lazy"><canvas data-draw="recon"></canvas></div><figcaption>{% include t.html v=t.panel_recon %}</figcaption></figure>
+    <figure><div class="board__panel"><img src="/static/octree/cells.webp" alt="" width="540" height="540" loading="lazy"><canvas data-draw="cells"></canvas></div>
       <figcaption class="board__key"><span>{% include t.html v=t.constant %}</span><span>{% include t.html v=t.trilinear %}</span><span>{% include t.html v=t.step %}</span></figcaption>
     </figure>
   </div>
