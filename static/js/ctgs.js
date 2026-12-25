@@ -142,7 +142,7 @@
         color = vec4(color.rgb * LIGHT(n) + 0.10 * pow(max(dot(n, normalize(LAMP + vec3(0, 0, 1))), 0.0), 24.0), 1);
       }`);
 
-    // The method's own readout on the plane: the mean attenuation of the bulk Gaussians there, weighted by opacity and distance
+    // The density on the plane: the mean attenuation of the Gaussians there, Surface and Bulk alike, weighted by opacity and distance
     const readout = program(`${GAUSSIAN} out vec3 local; flat out vec2 weight;
       void main() {
         mat3 r = turned(); vec3 s = sigmas(), p = place * ${LONG}.0;
@@ -298,7 +298,7 @@
       gl.blendFunc(gl.ONE, gl.ONE);
       gl.useProgram(readout.p);
       gl.uniform1f(readout.at.cut, z);
-      gaussians(0, bulk);
+      gaussians(0, count);
       gl.disable(gl.BLEND);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.useProgram(film.p);
