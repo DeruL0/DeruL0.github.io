@@ -2,14 +2,14 @@
 # Scan: the Stanford mesh with 340 random pores, projected with the CT framework's physical model (polychromatic, scatter, photon noise;
 # 256 views on a 1024 x 1024 detector) and reconstructed with its FBP; averaged 2 x 2 x 2 before training, as in the paper.
 # Training: the paper's preset clearance_balanced_246 (SAD-GS commit ffd1450), 500 iterations, surface spacing 3 voxels.
-# psnr: voxels of the material mask only, as in the paper (air is not reconstructed); peak = material minus air,
+# psnr: voxels of the material mask only, as in the paper (air is not reconstructed); peak = 1.0, the full intensity scale, also as there;
 # measured on the file the page loads; size: that file.
 # Files come from tools/export_ctgs.py; main, scan, recon and diff.webp are stills of the start position.
 view: { az: 0.55, tilt: 0.3 }
 slices: { start: 158, of: 317, files: 9 }
 surface: "94,790"
 bulk: "331,254"
-psnr: "25.7"
+psnr: "29.4"
 size: 3.3 MB
 source:
   en: "Data: <a href=\"https://graphics.stanford.edu/data/3Dscanrep/\">Stanford Bunny</a>"
