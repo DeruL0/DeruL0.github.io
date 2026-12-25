@@ -26,17 +26,17 @@
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="/">{% include t.html v=ui.brand %}</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        {%- for l in ui.langs %}
+        <button type="button" data-set-lang="{{ l.code }}" lang="{{ l.html }}">{{ l.name }}</button>
+        {%- endfor %}
+      </div>
       <nav class="nav" aria-label="Main">
         {%- for item in ui.nav %}
         {% if item.key == 'blog' and site.posts.size == 0 %}{% continue %}{% endif %}
         <a href="{{ item.url }}"{% if page.nav == item.key %} aria-current="page"{% endif %}>{% include t.html v=item.label %}</a>
         {%- endfor %}
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language">
-        {%- for l in ui.langs %}
-        <button type="button" data-set-lang="{{ l.code }}" lang="{{ l.html }}">{{ l.name }}</button>
-        {%- endfor %}
-      </div>
       <a class="btn btn--solid site-header__cta" href="mailto:derulozsy@gmail.com">{% include t.html v=ui.contact %}</a>
     </div>
   </header>

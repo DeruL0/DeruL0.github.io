@@ -173,12 +173,11 @@ html[data-show="ja"] [data-lang]:not([data-lang="ja"]) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-2) var(--s-6);
+  gap: var(--s-2) var(--s-5);
   padding-block: var(--s-3);
 }
 
 .brand {
-  margin-right: auto;
   font-family: var(--serif), var(--cjk), serif;
   font-size: var(--t-md);
   color: var(--ink);
@@ -214,6 +213,7 @@ html[data-show="ja"] [data-lang]:not([data-lang="ja"]) {
 /* EN 中文 日本語: a small boxed switch, so it does not read as three more pages */
 .lang-switch {
   display: flex;
+  margin-right: auto;
   padding: 2px;
   font-size: var(--t-xs);
   background: var(--wash);
@@ -1339,7 +1339,7 @@ pre code {
   }
 
   .nav a { padding-block: 5px; }
-  .lang-switch { margin-block: 4px; }
+  .lang-switch { margin: 4px 0 4px auto; }
   .lang-switch button { min-height: 34px; }
   .hero { gap: var(--s-5); }
   .hero__photo { order: -1; width: 8rem; }
