@@ -13,19 +13,19 @@ work:
       zh: "Game Research &amp; Development Intern, Engine Research"
       ja: "Game Research &amp; Development Intern, Engine Research"
     result:
-      en: "Real-time volumetric smoke in UE5 with 4D Gaussian Splatting: about 1.5 ms full-screen at 2K."
-      zh: "用 4DGS 在 UE5 中实时渲染体积烟雾，2K 全屏约 1.5 ms。"
-      ja: "4DGS による UE5 向け体積煙のリアルタイム描画。2K 全画面で約 1.5 ms。"
+      en: "Real-time volumetric smoke in UE5 with 4D Gaussian Splatting: about 0.9 ms full-screen at 2K."
+      zh: "用 4DGS 在 UE5 中实时渲染体积烟雾，2K 全屏约 0.9 ms。"
+      ja: "4DGS による UE5 向け体積煙のリアルタイム描画。2K 全画面で約 0.9 ms。"
     bullets:
       en:
         - <strong>Led the development of a 4D Gaussian Splatting (4DGS)-based volumetric smoke rendering solution for UE5.</strong> Owned the full process from technical research and rendering architecture design to core implementation and performance optimization, building a new real-time volumetric rendering pipeline that supports global illumination and shadow casting and matches the look of the original VDB / Niagara data.
-        - <strong>Achieved high-performance real-time rendering of about 100K Gaussian primitives.</strong> Optimized GPU compute, data representation and rendering cost, reaching about 55 MB of GPU memory per Actor and about 1.5 ms for full-screen smoke at 2K resolution.
+        - <strong>Achieved high-performance real-time rendering of about 100K Gaussian primitives.</strong> Optimized GPU compute, data representation and rendering cost, reaching about 40 MB of GPU memory per Actor and about 0.9 ms for full-screen smoke at 2K resolution.
       zh:
         - <strong>主导基于 4D Gaussian Splatting（4DGS）的 UE5 体积烟雾渲染方案研发。</strong>负责从技术调研、渲染架构设计到核心实现及性能优化的完整流程，构建新的实时体积渲染管线，支持全局光照与阴影投射，并实现与原始 VDB / Niagara 数据一致的视觉表现。
-        - <strong>实现十万量级高斯基元的高性能实时渲染。</strong>针对 GPU 计算、数据表示及渲染开销开展优化，单个 Actor 显存占用约 55 MB，在 2K 分辨率下实现全屏烟雾约 1.5 ms 的渲染耗时。
+        - <strong>实现十万量级高斯基元的高性能实时渲染。</strong>针对 GPU 计算、数据表示及渲染开销开展优化，单个 Actor 显存占用约 40 MB，在 2K 分辨率下实现全屏烟雾约 0.9 ms 的渲染耗时。
       ja:
         - <strong>4D Gaussian Splatting（4DGS）に基づく UE5 向け体積煙レンダリング手法の研究開発を主導。</strong>技術調査、レンダリングアーキテクチャ設計からコア実装、性能最適化までを一貫して担当し、グローバルイルミネーションと影の投影に対応した新しいリアルタイム体積レンダリングパイプラインを構築。元の VDB / Niagara データと一致する見た目を実現。
-        - <strong>10 万オーダーのガウシアンプリミティブを高性能にリアルタイム描画。</strong>GPU 計算、データ表現、描画コストを最適化し、1 アクターあたりの GPU メモリ使用量は約 55 MB、2K 解像度での全画面の煙の描画は約 1.5 ms。
+        - <strong>10 万オーダーのガウシアンプリミティブを高性能にリアルタイム描画。</strong>GPU 計算、データ表現、描画コストを最適化し、1 アクターあたりの GPU メモリ使用量は約 40 MB、2K 解像度での全画面の煙の描画は約 0.9 ms。
   - date: "2026.07"
     company:
       en: "Polyphony Digital"
