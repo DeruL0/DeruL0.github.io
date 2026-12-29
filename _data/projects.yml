@@ -41,23 +41,23 @@ items:
       ja: トポロジー適応型表面再構成
     id: projection-to-mesh
     summary:
-      en: Watertight surface meshes directly from X-ray projections, without reconstructing a volume first. Surface error is about <strong>0.1–0.15%</strong> of the bounding-box diagonal, and each shape fits in <strong>under a minute</strong>.
-      zh: 跳过体数据重建，直接从 X 射线投影优化出水密的表面网格。表面误差约为包围盒对角线的 <strong>0.1%～0.15%</strong>，单个形状拟合<strong>不到 1 分钟</strong>。
-      ja: ボリュームを先に再構成することなく、X 線投影から直接、水密な表面メッシュを生成します。表面誤差はバウンディングボックス対角線の約 <strong>0.1～0.15%</strong>、各形状のフィッティングは <strong>1 分未満</strong>です。
+      en: Watertight surface meshes directly from X-ray projections, without reconstructing a volume first. From only <strong>10</strong> projections with 3% noise, the mean surface error is <strong>0.03–0.07%</strong> of the bounding-box diagonal, and each shape fits in <strong>under a minute</strong>.
+      zh: 跳过体数据重建，直接从 X 射线投影优化出水密的表面网格。仅用 <strong>10 张</strong>含 3% 噪声的投影，平均表面误差为包围盒对角线的 <strong>0.03%～0.07%</strong>，单个形状拟合<strong>不到 1 分钟</strong>。
+      ja: ボリュームを先に再構成することなく、X 線投影から直接、水密な表面メッシュを生成します。3% のノイズを含むわずか <strong>10 枚</strong>の投影から、平均表面誤差はバウンディングボックス対角線の <strong>0.03～0.07%</strong>、各形状のフィッティングは <strong>1 分未満</strong>です。
     viewer: mesh
     bullets:
       en:
         - A pipeline that generates watertight surface meshes directly from X-ray projections, without reconstructing a volume first.
         - "Topology can change during optimization: the mesh can split into several parts, grow through-holes, or open internal cavities, without knowing the object’s topology in advance."
-        - Recovers the correct topology on all six benchmark shapes. Surface error is about <strong>0.1–0.15%</strong> of the bounding-box diagonal, and each shape fits in <strong>under a minute</strong> with native CUDA acceleration.
+        - From 10 simulated views with 3% noise, it recovers the correct topology on all six benchmark shapes, and no output mesh intersects itself. The mean surface error is <strong>0.03–0.07%</strong> of the bounding-box diagonal, and each shape fits in <strong>under a minute</strong> on a single GPU.
       zh:
         - 跳过体数据重建，直接从 X 射线投影优化出水密的表面网格。
         - 优化过程中拓扑可以自动变化，比如分裂成多个部件、生成通孔或内部空腔，不需要预先知道物体的拓扑。
-        - 六个基准形状的拓扑都被正确恢复。表面误差约为包围盒对角线的 <strong>0.1%～0.15%</strong>，基于原生 CUDA 实现，单个形状拟合<strong>不到 1 分钟</strong>。
+        - 在 10 个视角、3% 噪声的模拟投影下，六个基准形状的拓扑都被正确恢复，输出网格均无自交。平均表面误差为包围盒对角线的 <strong>0.03%～0.07%</strong>，单个形状在一张 GPU 上拟合<strong>不到 1 分钟</strong>。
       ja:
         - ボリュームを先に再構成することなく、X 線投影から直接、水密な表面メッシュを生成するパイプラインです。
         - 最適化中にトポロジーを変更でき、メッシュが複数の部分に分かれたり、貫通穴や内部空洞が形成されたりします。物体のトポロジーを事前に知る必要はありません。
-        - 6 つのベンチマーク形状すべてで正しいトポロジーを復元しました。表面誤差はバウンディングボックス対角線の約 <strong>0.1～0.15%</strong>で、ネイティブ CUDA により各形状を <strong>1 分未満</strong>でフィッティングできます。
+        - 3% のノイズを含む 10 視点のシミュレーション投影から、6 つのベンチマーク形状すべてで正しいトポロジーを復元し、出力メッシュに自己交差はありません。平均表面誤差はバウンディングボックス対角線の <strong>0.03～0.07%</strong>で、各形状を 1 枚の GPU により <strong>1 分未満</strong>でフィッティングできます。
   - title:
       en: "CTGS: Hybrid Gaussian Splatting for Industrial CT"
       zh: CTGS：面向工业 CT 的混合高斯泼溅

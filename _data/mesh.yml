@@ -2,7 +2,7 @@
 # with the settings of the projection-to-mesh project.
 # The page shows its first step until Start is pressed; `first` holds that step's numbers, the rest are in static/mesh/rocker.bin.gz
 # (written by tools/export_mesh.py).
-first: { steps: 1600, error: "19.64", faces: "710" }
+first: { steps: 1036, error: "19.32", faces: "1,942" }
 text:
   start: { en: Start optimizing, zh: 开始优化, ja: 最適化を開始 }
   again: { en: Replay, zh: 重新播放, ja: もう一度再生 }

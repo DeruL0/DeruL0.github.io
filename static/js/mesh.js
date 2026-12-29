@@ -25,8 +25,8 @@
     if (!gl || !gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) throw new Error('WebGL 2 is not available');
 
     const life = new AbortController(), { signal } = life;   // ends when the view closes, and its listeners with it
-    const TILE = 216, DU = 4 / 384, HALF = 1.25, VIEWS = 60;   // detector tile, its cell, vertex range, measured views (as in export_mesh.py)
-    const AZ = 1.15, TILT = 0.3;   // starting view, as in the stills
+    const TILE = 216, DU = 4 / 384, HALF = 1.25, VIEWS = 10, ROW = 5;   // detector tile, its cell, vertex range, measured views and how many in a row (as in export_mesh.py)
+    const AZ = 0.4 * Math.PI, TILT = 0.3;   // starting view, as in the stills: along a measured one
 
     // ── File ──
     async function load(name) {
@@ -118,7 +118,7 @@
       const vec3 A = vec3(0.914, 0.929, 0.949), B = vec3(0.745, 0.808, 0.886), C = vec3(0.439, 0.561, 0.737), D = vec3(0.118, 0.196, 0.322);
       void main() {
         float u = flip > 0.5 ? 1.0 - uv.x + 1.0 / ${TILE}.0 : uv.x;                 // the view from behind is the mirror image, about cell ${TILE / 2}
-        float s = texture(scan, (tile + clamp(vec2(u, 1.0 - uv.y), 0.003, 0.997)) / vec2(10, 6)).r, m = texture(model, uv).r / top;
+        float s = texture(scan, (tile + clamp(vec2(u, 1.0 - uv.y), 0.003, 0.997)) / vec2(${ROW}, ${VIEWS / ROW})).r, m = texture(model, uv).r / top;
         float g = clamp(show == 0 ? s : show == 1 ? m : 5.0 * abs(m - s), 0.0, 1.0);
         color = vec4(g < 0.25 ? mix(A, B, g * 4.0) : g < 0.5 ? mix(B, C, g * 4.0 - 1.0) : mix(C, D, g * 2.0 - 1.0), 1);
       }`);
@@ -214,7 +214,7 @@
       gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, model);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, shape.views);
       gl.uniform1i(film.at.model, 1);
-      gl.uniform2f(film.at.tile, view % 10, Math.floor(view / 10));
+      gl.uniform2f(film.at.tile, view % ROW, Math.floor(view / ROW));
       gl.uniform1f(film.at.flip, k >= VIEWS ? 1 : 0);
       gl.uniform1f(film.at.top, shape.top);
       ['scan', 'mesh', 'diff'].forEach((name, show) => {
